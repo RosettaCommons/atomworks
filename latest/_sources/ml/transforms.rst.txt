@@ -99,11 +99,6 @@ Utility Modules
    :undoc-members:
    :show-inheritance:
 
-.. automodule:: atomworks.ml.transforms.openbabel_utils
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
 .. automodule:: atomworks.ml.transforms.rdkit_utils
    :members:
    :undoc-members:
