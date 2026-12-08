@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>atomworks.ml.encoding_definitions &#8212; atomworks 3.1.1 documentation</title>
+    <title>atomworks.ml.encoding_definitions &#8212; atomworks 3.1.2 documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=796a81b5"></script>
+    <script src="../../../_static/documentation_options.js?v=4e920bdf"></script>
     <script src="../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = "https://rosettacommons.github.io/atomworks/latest/_static/switcher.json";
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.1.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="3.1.1" />
+  <meta name="docsearch:version" content="3.1.2" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -138,8 +138,8 @@
       
     
     
-    <img src="../../../_static/atomworks_logo_light.svg" class="logo__image only-light" alt="atomworks 3.1.1 documentation - Home"/>
-    <img src="../../../_static/atomworks_logo_dark.svg" class="logo__image only-dark pst-js-only" alt="atomworks 3.1.1 documentation - Home"/>
+    <img src="../../../_static/atomworks_logo_light.svg" class="logo__image only-light" alt="atomworks 3.1.2 documentation - Home"/>
+    <img src="../../../_static/atomworks_logo_dark.svg" class="logo__image only-dark pst-js-only" alt="atomworks 3.1.2 documentation - Home"/>
   
   
 </a></div>
@@ -645,15 +645,15 @@
         <span class="c1"># Ensure all values are of type `np.ndarray` and have the same 1-dimensional shape</span>
         <span class="n">_target_len</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">token_atoms</span><span class="o">.</span><span class="n">values</span><span class="p">())))</span>
         <span class="k">for</span> <span class="n">token</span><span class="p">,</span> <span class="n">atoms</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">token_atoms</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">atoms</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">),</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"Expected `atoms` to be a `np.ndarray`, but got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span><span class="si">}</span><span class="s2"> for token </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">."</span>
-            <span class="p">)</span>
-            <span class="k">assert</span> <span class="n">atoms</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"Expected `atoms` to be a 1-dimensional array, but got </span><span class="si">{</span><span class="n">atoms</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2"> dimensions for token </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">."</span>
-            <span class="p">)</span>
-            <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span> <span class="o">==</span> <span class="n">_target_len</span><span class="p">,</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"Expected all atoms to have length </span><span class="si">{</span><span class="n">_target_len</span><span class="si">}</span><span class="s2">, but got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span><span class="si">}</span><span class="s2"> for token </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">."</span>
-            <span class="p">)</span>
+            <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span>
+                <span class="n">atoms</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+            <span class="p">),</span> <span class="sa">f</span><span class="s2">"Expected `atoms` to be a `np.ndarray`, but got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span><span class="si">}</span><span class="s2"> for token </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">."</span>
+            <span class="k">assert</span> <span class="p">(</span>
+                <span class="n">atoms</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span>
+            <span class="p">),</span> <span class="sa">f</span><span class="s2">"Expected `atoms` to be a 1-dimensional array, but got </span><span class="si">{</span><span class="n">atoms</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2"> dimensions for token </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">."</span>
+            <span class="k">assert</span> <span class="p">(</span>
+                <span class="nb">len</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span> <span class="o">==</span> <span class="n">_target_len</span>
+            <span class="p">),</span> <span class="sa">f</span><span class="s2">"Expected all atoms to have length </span><span class="si">{</span><span class="n">_target_len</span><span class="si">}</span><span class="s2">, but got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">atoms</span><span class="p">)</span><span class="si">}</span><span class="s2"> for token </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">."</span>
 
         <span class="c1"># Define mapping of unknown `chemcomp_type` to unknown token names</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">exists</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">chemcomp_type_to_unknown</span><span class="p">):</span>
@@ -750,9 +750,9 @@
 <div class="viewcode-block" id="TokenEncoding.resolve_unknown_token_name">
 <a class="viewcode-back" href="../../../ml/encoding_definitions.html#atomworks.ml.encoding_definitions.TokenEncoding.resolve_unknown_token_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">resolve_unknown_token_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">token_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">token_is_atom</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">token_name</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">),</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"Expected `token_name` to be a string or int, but got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">token_name</span><span class="p">)</span><span class="si">}</span><span class="s2">: token_name=</span><span class="si">{</span><span class="n">token_name</span><span class="si">}</span><span class="s2">, token_is_atom=</span><span class="si">{</span><span class="n">token_is_atom</span><span class="si">}</span><span class="s2">."</span>
-        <span class="p">)</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span>
+            <span class="n">token_name</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span>
+        <span class="p">),</span> <span class="sa">f</span><span class="s2">"Expected `token_name` to be a string or int, but got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">token_name</span><span class="p">)</span><span class="si">}</span><span class="s2">: token_name=</span><span class="si">{</span><span class="n">token_name</span><span class="si">}</span><span class="s2">, token_is_atom=</span><span class="si">{</span><span class="n">token_is_atom</span><span class="si">}</span><span class="s2">."</span>
 
         <span class="c1"># Case 1: Token is known &amp; valid</span>
         <span class="k">if</span> <span class="n">token_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">token_atoms</span><span class="p">:</span>

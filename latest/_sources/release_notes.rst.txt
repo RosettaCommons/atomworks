@@ -1,6 +1,13 @@
 Release notes
 =============
 
+AtomWorks 3.1.2
+-------------------
+
+The ``dev`` extra restores Ruff 0.8.3 and its established source formatting.
+Executable Python syntax is unchanged. The Open Babel removal, chemistry
+fixes, and installation changes described below remain in effect.
+
 AtomWorks 3.1.1
 -------------------
 

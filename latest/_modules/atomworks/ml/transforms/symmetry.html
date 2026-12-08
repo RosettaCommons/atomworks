@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>atomworks.ml.transforms.symmetry &#8212; atomworks 3.1.1 documentation</title>
+    <title>atomworks.ml.transforms.symmetry &#8212; atomworks 3.1.2 documentation</title>
   
   
   
@@ -43,7 +43,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../../_static/documentation_options.js?v=796a81b5"></script>
+    <script src="../../../../_static/documentation_options.js?v=4e920bdf"></script>
     <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -52,7 +52,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = "https://rosettacommons.github.io/atomworks/latest/_static/switcher.json";
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.1.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.1.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             false;
         </script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="3.1.1" />
+  <meta name="docsearch:version" content="3.1.2" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -138,8 +138,8 @@
       
     
     
-    <img src="../../../../_static/atomworks_logo_light.svg" class="logo__image only-light" alt="atomworks 3.1.1 documentation - Home"/>
-    <img src="../../../../_static/atomworks_logo_dark.svg" class="logo__image only-dark pst-js-only" alt="atomworks 3.1.1 documentation - Home"/>
+    <img src="../../../../_static/atomworks_logo_light.svg" class="logo__image only-light" alt="atomworks 3.1.2 documentation - Home"/>
+    <img src="../../../../_static/atomworks_logo_dark.svg" class="logo__image only-dark pst-js-only" alt="atomworks 3.1.2 documentation - Home"/>
   
   
 </a></div>
@@ -776,9 +776,9 @@
         <span class="c1"># Determine tile size and number of tiles needed to fill the array</span>
         <span class="n">tile_size</span> <span class="o">=</span> <span class="n">n_perm</span> <span class="o">*</span> <span class="n">n_reps</span>  <span class="c1"># ... each tile has the permutation repeated n_reps times</span>
         <span class="n">n_tile</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">n_isomorphisms</span> <span class="o">/</span> <span class="n">tile_size</span><span class="p">)</span>  <span class="c1"># ... number of tiles needed to fill the array</span>
-        <span class="k">assert</span> <span class="p">(</span><span class="n">n_isomorphisms</span> <span class="o">&lt;=</span> <span class="n">get_perm_count</span><span class="p">(</span><span class="n">permutations</span><span class="p">))</span> <span class="ow">or</span> <span class="p">(</span><span class="n">n_tile</span> <span class="o">*</span> <span class="n">tile_size</span> <span class="o">==</span> <span class="n">n_isomorphisms</span><span class="p">),</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_tile</span><span class="si">}</span><span class="s2"> * </span><span class="si">{</span><span class="n">tile_size</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="n">n_isomorphisms</span><span class="si">}</span><span class="s2"> (=</span><span class="si">{</span><span class="n">n_tile</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tile_size</span><span class="si">}</span><span class="s2">)"</span>
-        <span class="p">)</span>
+        <span class="k">assert</span> <span class="p">(</span><span class="n">n_isomorphisms</span> <span class="o">&lt;=</span> <span class="n">get_perm_count</span><span class="p">(</span><span class="n">permutations</span><span class="p">))</span> <span class="ow">or</span> <span class="p">(</span>
+            <span class="n">n_tile</span> <span class="o">*</span> <span class="n">tile_size</span> <span class="o">==</span> <span class="n">n_isomorphisms</span>
+        <span class="p">),</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_tile</span><span class="si">}</span><span class="s2"> * </span><span class="si">{</span><span class="n">tile_size</span><span class="si">}</span><span class="s2"> != </span><span class="si">{</span><span class="n">n_isomorphisms</span><span class="si">}</span><span class="s2"> (=</span><span class="si">{</span><span class="n">n_tile</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">tile_size</span><span class="si">}</span><span class="s2">)"</span>
 
         <span class="c1"># Fill the isomorphisms array with `n_tile` copies of `perm`, each of which is repeated `n_reps` times</span>
         <span class="n">isomorphisms</span><span class="p">[:,</span> <span class="n">start_idx</span> <span class="p">:</span> <span class="n">start_idx</span> <span class="o">+</span> <span class="n">n_instances</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">perm</span><span class="p">,</span> <span class="n">n_reps</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">n_tile</span><span class="p">,</span> <span class="mi">1</span><span class="p">))[</span>
