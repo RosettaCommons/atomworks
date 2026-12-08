@@ -60,7 +60,7 @@ def test_manual_generate_automorphs_with_networkx():
     Test the generate_automorphisms_from_atom_array_with_networkx function on a few residues with known automorphisms.
     """
     # +---------------- ASP ----------------+
-    # ASP has four automorphisms, all of which occur due to resonance (and thus would not be detected by RDKit or OpenBabel)
+    # ASP has four resonance-aware automorphisms that RDKit does not detect.
     residue_atom_array = struc.info.residue(
         "ASP"
     )  # Aspartate - 4 automorphisms (two sets of equivalent oxygens, given resonane)

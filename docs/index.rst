@@ -21,6 +21,8 @@ Welcome to **atomworks** — a toolkit for converting, parsing, and manipulating
    how_to_build_a_model/index
    cookbook
    installation
+   release_notes
+   dependencies
    glossary
    api_reference
    auto_examples/index

@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.1]
+
+### Fixed
+
+- Preserve stable phosphorus stereocenters, including sofosbuvir's P10, in chiral annotations and AF3 features while excluding phosphate and dithiophosphate centers with equivalent terminal atoms.
+
+### Removed
+
+- Remove the optional `openbabel` extra and `atomworks.ml.transforms.openbabel_utils` module. Direct users of those utilities must migrate to RDKit equivalents. The existing `backend="rdkit"` inference calls remain supported.
+
+### Dependencies and documentation
+
+- Separate ASE conversion (`ase`) from database backends (`ase-db`), so conversion does not install SQL drivers or cryptography.
+- Move the notebook kernel and remote molecular viewer out of `dev`; install `notebooks` or `viz` explicitly when needed.
+- Consolidate documentation dependencies in the `docs` extra and remove unused Pandoc, notebook conversion, type-hint, and GitHub Pages upload packages.
+- Declare the existing NetworkX runtime dependency explicitly and retain dependency security minimums.
+- Add [release migration notes](docs/release_notes.rst) and a [dependency and license guide](docs/dependencies.rst).
+
 ## [3.1.0]
 
 ### Compatibility

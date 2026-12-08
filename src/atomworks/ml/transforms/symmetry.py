@@ -98,13 +98,7 @@ def apply_automorphs(data: torch.Tensor, automorphs: np.ndarray | torch.Tensor) 
     # gather the information from the src atom indices to create all the automorphs
     data_automorphs = torch.gather(data_automorphs, dim=1, index=from_atom_idx)  # [n_automorphs, *data.shape]
 
-    # NOTE: the `scatter` operation is technically only needed if the first column of autmorphs (automorphs[..., 0])
-    #  is not sorted. (since it will resolve to the identity in the other cases).
-    #  This is very rare, but for example for automorphisms of the structure `R2R`
-    #  openbabel returns automorphisms where the first column is not sorted. To resolve this one can either (1)
-    #  sort the last dimension of automorphs such that the first column is sorted or (2) use the `scatter` operation
-    #  to permute the atoms in the data to the desired positions. We chose the latter here, as it is more
-    #  general and can also handle cases where the identity automorphism is not given as sorted indices
+    # Scatter also supports automorphisms whose source indices are not sorted.
     data_automorphs = torch.scatter(
         data_automorphs, dim=1, index=to_atom_idx, src=data_automorphs
     )  # [n_automorphs, *data.shape]

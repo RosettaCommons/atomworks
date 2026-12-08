@@ -24,8 +24,8 @@ format:
 
 ## Install atomworks locally into the current environment
 install:
-	@echo "Installing atomworks with all dependencies"
-	pip install -e ".[dev,ml,openbabel]"
+	@echo "Installing atomworks with development dependencies"
+	pip install -e ".[dev]"
 
 ## Run pytest and generate coverage report
 test:

@@ -1,9 +1,9 @@
 import biotite.structure as struc
+import numpy as np
 import pytest
 import torch
-from openbabel import openbabel
+from rdkit import Chem
 
-import atomworks.ml.transforms.openbabel_utils as obutils
 from atomworks.io.tools.rdkit import (
     atom_array_to_rdkit,
     smiles_to_rdkit,
@@ -98,71 +98,45 @@ def manual_test_create_automorph(case):
     )
 
 
-# fmt: off
-def _legacy_get_automorphs(mol, xyz_sm, mask_sm, max_symm=1000):
-    """Enumerate atom symmetry permutations.
-    Copy pasted from: https://git.ipd.uw.edu/jue/RF2-allatom/-/blob/main/rf2aa/util.py#L1175-1199
-    """
-    try:
-        automorphs = openbabel.vvpairUIntUInt()
-        openbabel.FindAutomorphisms(mol, automorphs)
-
-        automorphs = torch.tensor(automorphs)
-        n_symmetry = automorphs.shape[0]
-        if n_symmetry == 0:
-            raise(ValueError("finding automorphs failed"))
-        xyz_sm = xyz_sm[None].repeat(n_symmetry,1,1)
-        mask_sm = mask_sm[None].repeat(n_symmetry,1)
-
-        xyz_sm = torch.scatter(xyz_sm, 1, automorphs[:,:,0:1].repeat(1,1,3),
-                                    torch.gather(xyz_sm,1,automorphs[:,:,1:2].repeat(1,1,3)))
-        mask_sm = torch.scatter(mask_sm, 1, automorphs[:,:,0],
-                            torch.gather(mask_sm, 1, automorphs[:,:,1]))
-    except Exception:
-        xyz_sm = xyz_sm[None]
-        mask_sm = mask_sm[None]
-    if xyz_sm.shape[0] > max_symm:
-        xyz_sm = xyz_sm[:max_symm]
-        mask_sm = mask_sm[:max_symm]
-
-    return xyz_sm, mask_sm
-# fmt: on
-
-
-@pytest.mark.parametrize("case", TEST_CASES)
-def test_vs_openbabel(case):
-    smiles = case["smiles"]
-    mol = smiles_to_rdkit(smiles, generate_conformers=False)
-    obmol = obutils.smiles_to_openbabel(smiles)
-
-    rdautos = find_automorphisms_with_rdkit(mol)
-    obautos = obutils.find_automorphisms(obmol)
-
-    for rdauto in rdautos:
-        assert rdauto in obautos, f"RDKit automorphism {rdauto} not found in OpenBabel automorphisms."
-    for obauto in obautos:
-        assert obauto in rdautos, f"OpenBabel automorphism {obauto} not found in RDKit automorphisms."
-
-
 @pytest.mark.parametrize(
-    "res_name", ["ALA", "GLY", "PRO", "VAL", "PRO", "TYR", "PHE", "R2R", "BUF", "NAG", "17F", "1I6"]
+    ("res_name", "expected_automorphisms"),
+    [
+        ("ALA", 1),
+        ("GLY", 1),
+        ("PRO", 1),
+        ("VAL", 2),
+        ("TYR", 2),
+        ("PHE", 2),
+        ("R2R", 1000),
+        ("BUF", 1),
+        ("NAG", 1),
+        ("17F", 1),
+        ("1I6", 4),
+    ],
 )
-def test_vs_openbabel_from_ccd(res_name):
+def test_find_automorphisms_from_ccd(res_name: str, expected_automorphisms: int):
     template = struc.info.residue(res_name)
+    heavy = template[template.element != "H"]
 
-    for atom_array in (template[template.element != "H"], template):
-        obmol = obutils.atom_array_to_openbabel(
-            atom_array, infer_hydrogens=True
-        )  # infer hydrogens removes explicit hydrogens
-        mol = atom_array_to_rdkit(atom_array, hydrogen_policy="remove")
+    mol = atom_array_to_rdkit(heavy, hydrogen_policy="remove")
+    autos_heavy = find_automorphisms_with_rdkit(mol)
+    autos_full = find_automorphisms_with_rdkit(atom_array_to_rdkit(template, hydrogen_policy="remove"))
 
-        rdautos = find_automorphisms_with_rdkit(mol)
-        obautos = obutils.find_automorphisms(obmol)
-
-        for rdauto in rdautos:
-            assert rdauto in obautos, f"RDKit automorphism {rdauto} not found in OpenBabel automorphisms."
-        for obauto in obautos:
-            assert obauto in rdautos, f"OpenBabel automorphism {obauto} not found in RDKit automorphisms."
+    assert np.array_equal(autos_heavy, autos_full)
+    n_atoms = len(heavy)
+    assert autos_heavy.shape == (expected_automorphisms, n_atoms, 2)
+    assert len(np.unique(autos_heavy[:, :, 1], axis=0)) == expected_automorphisms
+    identity = np.arange(n_atoms)
+    bonds = Chem.GetAdjacencyMatrix(mol, useBO=True)
+    charges = np.array([atom.GetFormalCharge() for atom in mol.GetAtoms()])
+    for perm in autos_heavy:
+        assert np.array_equal(perm[:, 0], identity)
+        assert np.array_equal(np.sort(perm[:, 1]), identity)
+        assert np.array_equal(heavy.element[perm[:, 1]], heavy.element)
+        assert np.array_equal(charges[perm[:, 1]], charges)
+        assert np.array_equal(bonds[np.ix_(perm[:, 1], perm[:, 1])], bonds)
+    if expected_automorphisms < 1000:
+        assert any(np.array_equal(perm[:, 1], identity) for perm in autos_heavy)
 
 
 if __name__ == "__main__":

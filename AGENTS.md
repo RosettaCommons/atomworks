@@ -26,7 +26,7 @@ Check with `git diff origin/staging...HEAD --name-only`. Do not rewrite, reset, 
 
 ## Standalone and vendored environments
 
-AtomWorks requires Python 3.11 or newer; CI and Ruff target Python 3.12. For a standalone checkout:
+AtomWorks requires Python 3.12 or newer; CI and Ruff target Python 3.12. For a standalone checkout:
 
 ```bash
 uv venv --python 3.12
@@ -34,18 +34,18 @@ source .venv/bin/activate
 make install
 ```
 
-`make install` installs `.[dev,ml,openbabel]`. Install narrower or additional extras directly when appropriate:
+`make install` installs `.[dev]`, including ML, CLI, test, and lint dependencies. Install optional integrations explicitly:
 
 ```bash
 uv pip install -e ".[dev]"
-uv pip install -e ".[dev,ml,openbabel,docs]"
+uv pip install -e ".[dev,docs,ase-db,notebooks]"
 ```
 
 When working from the RFProteína submodule at `lib/atomworks`, use the parent environment prepared by the parent repository:
 
 ```bash
 source ../../.venv/bin/activate
-uv pip install -e ".[dev,ml,openbabel,docs]"
+uv pip install -e ".[dev,docs]"
 ```
 
 Do not assume the parent checkout or virtualenv exists in standalone AtomWorks. Conversely, do not invent a second submodule-local environment when the parent workflow owns the environment.
@@ -53,9 +53,9 @@ Do not assume the parent checkout or virtualenv exists in standalone AtomWorks. 
 Dependency rules:
 
 - `pyproject.toml` is the source of truth.
-- AtomWorks requires exactly `biotite==1.6.0`; import-time patches depend on that version. Do not relax or duplicate the pin without validating all affected consumers.
+- AtomWorks requires exactly `biotite==2.0.0`; import-time patches depend on that version. Do not relax or duplicate the pin without validating all affected consumers.
 - Torch-dependent functionality belongs behind the `ml` extra.
-- S3, ASE, Open Babel, PoseBusters, catcif, PyMOL, and documentation support are optional. Core imports and ordinary tests must not accidentally require unrelated extras.
+- S3, ASE, ASE database backends, PoseBusters, catcif, visualization, notebooks, and documentation support are optional. Core imports and ordinary tests must not accidentally require unrelated extras.
 - Environment variables such as `PDB_MIRROR_PATH` and `CCD_MIRROR_PATH` point to external data. Never commit secrets or machine-specific paths.
 
 ## Architecture map
@@ -192,7 +192,7 @@ Public APIs need concise Google-style docstrings:
 Build the documentation with:
 
 ```bash
-uv pip install -r docs/docs_requirements.txt
+uv pip install -e ".[docs,ase]"
 make -C docs html
 ```
 

@@ -1,6 +1,6 @@
 [project]
 name = "atomworks"
-version = "3.1.0"
+version = "3.1.1"
 description = "A research-oriented data toolkit for training biomolecular deep-learning foundation models"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -26,6 +26,7 @@ dependencies = [
     "numpy>=2.1", # biotite 2 requires numpy 2.1
     "jaxtyping>=0.2.17", # Array annotations used by core IO
     "scipy>=1.13.1",
+    "networkx>=2.0", # Graph operations in core IO
     # ... compression
     "zstandard>=0.21.0", # Zstandard compression for MSA files and other data
     # ... bioinformatics
@@ -67,16 +68,14 @@ s3 = [
 ]
 
 ase = [
-    # ASE (Atomic Simulation Environment) dataset support
-    "ase>=3.22.0",  # Atomic Simulation Environment
+    "ase>=3.22.0", # AtomArray/Atoms conversion and ASE file formats
+]
+
+ase-db = [
+    "atomworks[ase]",
     "ase-db-backends>=0.10.0",  # Database backends for ASE (PostgreSQL, MySQL, LMDB)
     "lmdb>=1.5.0",  # LMDB backend for ASE database support (required for .aselmdb files)
     "cryptography>=50.0.0",
-]
-
-openbabel = [
-    # Optional openbabel dependency
-    "openbabel-wheel>=3.1.1.22",
 ]
 
 posebusters = [
@@ -89,12 +88,20 @@ catcif = [
     "catcif-tools",
 ]
 
-dev = [
-    "atomworks[ml,cli]",
+viz = [
     "py3Dmol>=2.2.1",
     "pymol-remote>=0.0.5",
+]
+
+notebooks = [
+    "atomworks[viz]",
     "ipykernel>=6.28.0",
     "tornado>=6.5.9",
+]
+
+dev = [
+    "atomworks[ml,cli]",
+    "py3Dmol>=2.2.1", # Visualization tests
     # Linters & formatters
     "ruff==0.8.3",
     # Testing tools
@@ -106,17 +113,15 @@ dev = [
 ]
 
 docs = [
-    "atomworks[ml,cli]", # API and CLI documentation
-    "py3Dmol>=2.2.1", # Visualization examples
-    "pymol-remote>=0.0.5",
+    "atomworks[ml,cli,viz]", # API, CLI, and visualization documentation
     "pygments>=2.20.0", # Security floor for Sphinx's dependency
     "sphinxcontrib-typer>=0.7.2,<1",
-    "sphinx>=8.0.0",
-    "sphinx-gallery>=0.19.0",
-    "pydata-sphinx-theme>=0.16.1",
-    "matplotlib>=3.10.0",
-    "myst-parser>=4.0.0", # Support Markdown tutorial pages
-    "sphinx-design>=0.6.0", # Render collapsible tutorial code examples
+    "sphinx>=8.0.0,<9",
+    "sphinx-gallery>=0.19.0,<1",
+    "pydata-sphinx-theme>=0.16.1,<1",
+    "matplotlib>=3.10.0,<4",
+    "myst-parser>=5.0.0", # Support Markdown tutorial pages
+    "sphinx-design>=0.6.0,<1", # Render collapsible tutorial code examples
 ]
 
 [dependency-groups]
@@ -125,7 +130,6 @@ dev = ["atomworks[dev]"]
 ml = ["atomworks[ml]"]
 cli = ["atomworks[cli]"]
 docs = ["atomworks[docs]"]
-openbabel = ["atomworks[openbabel]"]
 posebusters = ["atomworks[posebusters]"]
 catcif = ["atomworks[catcif]"]
 
