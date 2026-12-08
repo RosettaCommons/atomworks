@@ -1,5 +1,4 @@
 """Setup utilities for AtomWorks."""
-# ruff: noqa: B008
 
 import tarfile
 import tempfile

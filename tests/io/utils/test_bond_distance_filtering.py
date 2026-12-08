@@ -54,9 +54,9 @@ class TestBondDistanceFiltering:
         bonds_after = filtered.bonds.as_array()
         bonds_with_atom_after = np.sum((bonds_after[:, 0] == atom_idx) | (bonds_after[:, 1] == atom_idx))
 
-        assert (
-            bonds_with_atom_after < bonds_with_atom
-        ), f"Bonds to moved atom should be filtered (before: {bonds_with_atom}, after: {bonds_with_atom_after})"
+        assert bonds_with_atom_after < bonds_with_atom, (
+            f"Bonds to moved atom should be filtered (before: {bonds_with_atom}, after: {bonds_with_atom_after})"
+        )
 
     def test_warn_policy_keeps_all_bonds(self):
         """With long_bond_policy='warn' (default), bond count should remain unchanged."""

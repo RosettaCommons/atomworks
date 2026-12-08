@@ -106,9 +106,9 @@ def test_no_clashes_and_coordinate_diversity(pdb_id: str, add_missing_atoms: boo
         )
         coord_hashes.add(asym.coord.tobytes())
 
-    assert (
-        len(coord_hashes) > 1
-    ), f"{pdb_id} add_missing={add_missing_atoms}: all 3 seeds produced identical coordinates"
+    assert len(coord_hashes) > 1, (
+        f"{pdb_id} add_missing={add_missing_atoms}: all 3 seeds produced identical coordinates"
+    )
 
 
 def test_random_per_chain():
@@ -179,13 +179,13 @@ def test_6qhp_mutually_exclusive_catalytic_states():
         res112_mask = (asym.chain_id == "A") & (asym.res_id == 112)
         if has_fah_c:
             assert np.any(res112_mask), f"seed={seed}: res 112 absent — parent fallback failed"
-            assert (
-                asym.res_name[res112_mask][0] == "ASP"
-            ), f"seed={seed}: expected ASP, got {asym.res_name[res112_mask][0]}"
+            assert asym.res_name[res112_mask][0] == "ASP", (
+                f"seed={seed}: expected ASP, got {asym.res_name[res112_mask][0]}"
+            )
             actual_atoms = set(asym.atom_name[res112_mask])
-            assert (
-                actual_atoms <= asp_template_atoms
-            ), f"seed={seed}: unexpected atoms: {actual_atoms - asp_template_atoms}"
+            assert actual_atoms <= asp_template_atoms, (
+                f"seed={seed}: unexpected atoms: {actual_atoms - asp_template_atoms}"
+            )
             assert len(actual_atoms) >= 7, f"seed={seed}: too few atoms: {actual_atoms}"
             arr = asym[0] if hasattr(asym, "stack_depth") else asym
             assert not np.any(np.isnan(arr.coord[res112_mask])), f"seed={seed}: NaN in fallback coords"

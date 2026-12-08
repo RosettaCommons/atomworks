@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Move the notebook kernel and remote molecular viewer out of `dev`; install `notebooks` or `viz` explicitly when needed.
 - Consolidate documentation dependencies in the `docs` extra and remove unused Pandoc, notebook conversion, type-hint, and GitHub Pages upload packages.
 - Declare the existing NetworkX runtime dependency explicitly and retain dependency security minimums.
+- Upgrade Ruff to 0.12.12 with its clarified MIT licensing and apply its formatting without changing executable Python syntax.
 - Add [release migration notes](docs/release_notes.rst) and a [dependency and license guide](docs/dependencies.rst).
 
 ## [3.1.0]
