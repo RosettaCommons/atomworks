@@ -98,9 +98,9 @@ def _validate_crop_size_spec(
     assert crop_size is None, "crop_size must be None when crop_size_range is set, to avoid ambiguity"
     assert len(crop_size_range) == 2, f"crop_size_range must be a (min, max) pair, got {crop_size_range}"
     lo, hi = crop_size_range
-    assert type(lo) is type(hi) and isinstance(
-        lo, int | float
-    ), f"crop_size_range must be a pair of the same type (both int or both float), got {crop_size_range}"
+    assert type(lo) is type(hi) and isinstance(lo, int | float), (
+        f"crop_size_range must be a pair of the same type (both int or both float), got {crop_size_range}"
+    )
     assert 0 < lo <= hi, f"crop_size_range must be (min, max) with 0 < min <= max, got {crop_size_range}"
 
     if exists(max_crop_size):
@@ -108,9 +108,9 @@ def _validate_crop_size_spec(
 
     if isinstance(lo, float):
         assert hi <= 1.0, f"crop_size_range fractions must be in (0, 1], got {crop_size_range}"
-        assert exists(
-            max_crop_size
-        ), "max_crop_size must be set when crop_size_range is fraction-based, to bound the sampled crop size"
+        assert exists(max_crop_size), (
+            "max_crop_size must be set when crop_size_range is fraction-based, to bound the sampled crop size"
+        )
     elif exists(max_crop_size):
         assert max_crop_size >= lo, (
             f"max_crop_size ({max_crop_size}) must be >= crop_size_range's lower bound ({lo}), otherwise the "
@@ -230,12 +230,12 @@ def crop_contiguous_af2_multimer(iids: list[int | str], instance_lens: list[int]
     instance_lens = np.asarray(instance_lens)
 
     assert crop_size > 0, "Crop size must be greater than 0"
-    assert len(iids) == len(
-        instance_lens
-    ), f"Number of instance IDs ({len(iids)}) must match number of instance lengths ({len(instance_lens)})"
-    assert (
-        len(iids) == np.unique(iids).size
-    ), f"Instance IDs must be unique, but got {len(iids)} IDs with only {np.unique(iids).size} unique values"
+    assert len(iids) == len(instance_lens), (
+        f"Number of instance IDs ({len(iids)}) must match number of instance lengths ({len(instance_lens)})"
+    )
+    assert len(iids) == np.unique(iids).size, (
+        f"Instance IDs must be unique, but got {len(iids)} IDs with only {np.unique(iids).size} unique values"
+    )
 
     # randomly permute the order of the instances to avoid cropping bias
     permutation = np.random.permutation(len(iids))
@@ -436,9 +436,9 @@ def get_spatial_crop_mask(
     """
     assert coord.ndim == 2, f"Expected coord to be 2-dimensional, got {coord.ndim} dimensions"
     assert coord.shape[1] == 3, f"Expected coord to have 3 coordinates per point, got {coord.shape[1]}"
-    assert (
-        crop_center_idx < coord.shape[0]
-    ), f"Crop center index {crop_center_idx} is out of bounds for coord array of length {coord.shape[0]}"
+    assert crop_center_idx < coord.shape[0], (
+        f"Crop center index {crop_center_idx} is out of bounds for coord array of length {coord.shape[0]}"
+    )
     assert crop_size > 0, f"Crop size must be positive, got {crop_size}"
     assert jitter_scale >= 0, f"Jitter scale must be non-negative, got {jitter_scale}"
 

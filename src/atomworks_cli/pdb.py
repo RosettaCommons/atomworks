@@ -1,6 +1,5 @@
 """Command line interface for managing a local PDB mmCIF mirror."""
 
-# ruff: noqa: B008
 import functools
 import operator
 import os

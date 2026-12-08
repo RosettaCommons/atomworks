@@ -84,17 +84,25 @@ withdrawn emSign root CA certificate.
 pip install atomworks # base installation version without torch (for only atomworks.io)
 pip install "atomworks[ml]" # with torch and ML dependencies (for atomworks.io plus atomworks.ml)
 pip install "atomworks[cli]" # command-line tools
-pip install "atomworks[dev]" # with development dependencies
-pip install "atomworks[openbabel]" # with [Open Babel](https://openbabel.org/) and its dependencies
-pip install "atomworks[ml,openbabel,dev]" # ML, Open Babel, and development tools
+pip install "atomworks[dev]" # ML, CLI, tests, and linting
+pip install "atomworks[notebooks]" # notebook kernel and molecular viewers
 ```
 *Running multiple of these installations will just add to the installed dependencies and will not install multiple installations of atomworks.*
 
 If you are using [uv](https://docs.astral.sh/uv/reference/policies/versioning/) for package management, you can install atomworks with:
 
 ```shell
-uv pip install "atomworks[ml,openbabel,dev]"
+uv pip install "atomworks[dev]"
 ```
+
+Optional integrations are installed explicitly: `ase` for ASE conversion,
+`ase-db` for ASE database datasets, `viz` for molecular viewers, and `s3`, `hf`,
+`posebusters`, or `catcif` for their respective integrations. Combine extras as
+needed, for example `pip install "atomworks[ml,ase-db]"`.
+
+See the [3.1.1 release notes](https://rosettacommons.github.io/atomworks/latest/release_notes.html)
+for dependency changes and the [dependency and license guide](https://rosettacommons.github.io/atomworks/latest/dependencies.html)
+for transitive dependencies and optional external tools.
 
 For more advanced setup options (including how to run workflows via apptainers) see the [full documentation](https://rosettacommons.github.io/atomworks/latest/index.html).
 

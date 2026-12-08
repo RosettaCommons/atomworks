@@ -16,7 +16,7 @@ try:
     from ase_db_backends.aselmdb import LMDBDatabase  # noqa: F401
 except ImportError:
     warnings.warn(
-        "ASE and ase-db-backends are required for AseDBDataset. " "Install with: uv pip install ase ase-db-backends",
+        "ASE and ase-db-backends are required for AseDBDataset. Install with: uv pip install 'atomworks[ml,ase-db]'",
         ImportWarning,
         stacklevel=2,
     )

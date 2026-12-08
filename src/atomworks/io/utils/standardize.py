@@ -52,7 +52,7 @@ def _handle_unmatched_atom(
             f"{msg}. If this is a custom component, provide its chem_comp_atom and chem_comp_bond definitions."
         )
     elif policy == "filter":
-        logger.warning(f"{msg} - removing {atom_type_str} " f"(will be re-added by add_missing_atoms if valid)")
+        logger.warning(f"{msg} - removing {atom_type_str} (will be re-added by add_missing_atoms if valid)")
         atoms_to_keep[atom_idx] = False
     elif policy == "warn":
         logger.warning(msg)

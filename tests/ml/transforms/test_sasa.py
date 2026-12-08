@@ -65,14 +65,14 @@ def test_calculate_sasa(test_case: dict[str, Any]):
     for spot_check in test_case["spot_checks"]:
         atom_mask = data["atom_array"].atom_name == spot_check["atom_name"]
         if spot_check["expect_nan"]:
-            assert np.isnan(
-                data["atom_array"][atom_mask].sasa
-            ).all(), f"{spot_check['atom_name']} should have NaN SASA with {test_case['atom_radii']} radii"
+            assert np.isnan(data["atom_array"][atom_mask].sasa).all(), (
+                f"{spot_check['atom_name']} should have NaN SASA with {test_case['atom_radii']} radii"
+            )
         else:
             valid_mask = ~np.isnan(data["atom_array"][atom_mask].coord).any(axis=-1)
-            assert np.all(
-                data["atom_array"][atom_mask][valid_mask].sasa >= 0
-            ), f"{spot_check['atom_name']} should have valid SASA with {test_case['atom_radii']} radii"
+            assert np.all(data["atom_array"][atom_mask][valid_mask].sasa >= 0), (
+                f"{spot_check['atom_name']} should have valid SASA with {test_case['atom_radii']} radii"
+            )
 
 
 @pytest.mark.parametrize("test_case", SASA_TEST_CASES)

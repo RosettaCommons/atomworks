@@ -66,6 +66,7 @@ jobs:
           cd "$RUNNER_TEMP"
           core/bin/python -m pip check
           core/bin/python -c "import importlib.util; assert importlib.util.find_spec('torch') is None"
+          core/bin/python -c "import importlib.util; assert importlib.util.find_spec('openbabel') is None"
           core/bin/python smoke.py
           if core/bin/aw --help >cli.log 2>&1; then exit 1; fi
           grep -F "pip install 'atomworks[cli]'" cli.log
@@ -90,8 +91,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: |
           uv pip install --system torch --index-url https://download.pytorch.org/whl/cpu
-          uv pip install --system '.[ml,dev,openbabel,ase]'
+          uv pip install --system '.[dev,ase-db]'
           uv pip check --system
+          python -c "import importlib.util; assert importlib.util.find_spec('openbabel') is None"
           for command in generate filter find organize; do
             aw msa "$command" --help
           done
@@ -127,7 +129,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: |
           uv pip install --system torch --index-url https://download.pytorch.org/whl/cpu
-          uv pip install --system '.[ml,docs,ase,openbabel]' -r docs/docs_requirements.txt
+          uv pip install --system '.[docs,ase]'
       - name: Build documentation and execute the offline example
         working-directory: docs
         run: make html

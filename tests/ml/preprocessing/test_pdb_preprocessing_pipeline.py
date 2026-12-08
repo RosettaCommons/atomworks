@@ -101,15 +101,15 @@ def test_interfaces(test_case: dict[str, Any]):
         assert len(matching) == 1, f"{pdb_id}: Interface {pn_unit_1}-{pn_unit_2} not found or multiple found"
 
         interface = matching[0]
-        assert (
-            interface.involves_loi == involves_loi
-        ), f"{pdb_id}: LOI involvement for interface {pn_unit_1}-{pn_unit_2} is incorrect"
-        assert (
-            interface.involves_covalent_modification == involves_covalent_modification
-        ), f"{pdb_id}: Covalent modification for interface {pn_unit_1}-{pn_unit_2} is incorrect"
-        assert (
-            interface.involves_metal == involves_metal
-        ), f"{pdb_id}: Metal involvement for interface {pn_unit_1}-{pn_unit_2} is incorrect"
+        assert interface.involves_loi == involves_loi, (
+            f"{pdb_id}: LOI involvement for interface {pn_unit_1}-{pn_unit_2} is incorrect"
+        )
+        assert interface.involves_covalent_modification == involves_covalent_modification, (
+            f"{pdb_id}: Covalent modification for interface {pn_unit_1}-{pn_unit_2} is incorrect"
+        )
+        assert interface.involves_metal == involves_metal, (
+            f"{pdb_id}: Metal involvement for interface {pn_unit_1}-{pn_unit_2} is incorrect"
+        )
 
 
 if __name__ == "__main__":

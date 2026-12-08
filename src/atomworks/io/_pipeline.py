@@ -77,9 +77,9 @@ def _build_assemblies(
 
     # Validate build_assembly if provided (not None)
     if exists(build_assembly):
-        assert build_assembly in ["first", "all"] or isinstance(
-            build_assembly, list | tuple
-        ), "Invalid `build_assembly` option. Must be 'first', 'all', or a list/tuple of assembly IDs as strings."
+        assert build_assembly in ["first", "all"] or isinstance(build_assembly, list | tuple), (
+            "Invalid `build_assembly` option. Must be 'first', 'all', or a list/tuple of assembly IDs as strings."
+        )
 
     # Always read struct_oper categories from file (even if not building assemblies)
     # These may be needed later for saving struct_oper info to CIF files

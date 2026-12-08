@@ -51,11 +51,11 @@ As you review
 Contributing to the documentation
 ---------------------------------
 The external AtomWorks documentation is built using `Sphinx <https://www.sphinx-doc.org/en/master/#>`_ and hosted on `GitHub Pages <https://docs.github.com/en/pages>`_.
-Aside from having AtomWorks and its dependencies installed, to build the documentation locally, you will need to install the documentation requirements:
+Install the documentation extra and ASE for the optional conversion API:
 
 .. code-block:: bash
 
-   uv pip install -e ".[docs]" -r docs/docs_requirements.txt
+   uv pip install -e ".[docs,ase]"
 
 To build the documentation, navigate to the ``docs`` directory and run:
 
@@ -94,18 +94,18 @@ When contributing to this repository, please follow these steps:
 6. Wait for review and merge your changes.
 
 
-Internal releases and documentation
------------------------------------
+Public releases and documentation
+---------------------------------
 
-The internal repository does not publish packages to PyPI. Public package
-releases are managed in `RosettaCommons/atomworks <https://github.com/RosettaCommons/atomworks>`_.
+Public releases are managed in
+`RosettaCommons/atomworks <https://github.com/RosettaCommons/atomworks>`_.
+Prepare a release PR against ``production`` with the package version,
+changelog, migration notes, and any dependency changes. The **CI and release**
+workflow must pass its build, installed-wheel, scientific-test, and docs jobs.
 
-To rebuild the internal documentation, run **Internal release and docs** from
-the Actions tab with the **dev** branch selected. The workflow builds the docs
-and updates the version directory and ``latest/`` on the existing ``gh-pages``
-branch, preserving older versions. It refuses to deploy unless GitHub Pages
-visibility is private.
-
-Enable **create_release** to also create an internal GitHub release using the
-version in ``pyproject.toml``. Existing releases are left unchanged. Leave it
-disabled for a documentation-only rebuild.
+After merging, tag the tested production commit with ``v<version>`` matching
+``project.version`` in ``pyproject.toml``. The tag workflow repeats the checks,
+publishes to PyPI, creates the GitHub release, and deploys versioned
+documentation. Older documentation versions are preserved; ``latest/`` points
+to the newest stable release. An ordinary branch push or manual workflow run
+does not publish a package.

@@ -143,7 +143,7 @@ class StandardAnnotationMeta(ABCMeta):
             )
         }
 
-    def __new__(meta, name: str, bases: tuple[type, ...], namespace: dict[str, Any], **kwargs):  # noqa: N804
+    def __new__(meta, name: str, bases: tuple[type, ...], namespace: dict[str, Any], **kwargs):
         annotation_name = namespace.get("name")
         if annotation_name:
             # Validate required attributes
@@ -151,9 +151,9 @@ class StandardAnnotationMeta(ABCMeta):
             for attr in required_attrs:
                 assert attr in namespace, f"StandardAnnotations must define the {attr} attribute."
 
-            assert (
-                "_" not in annotation_name
-            ), "StandardAnnotations must not contain underscores in their names (reserved for internal use)."
+            assert "_" not in annotation_name, (
+                "StandardAnnotations must not contain underscores in their names (reserved for internal use)."
+            )
 
             declared_aliases = namespace.get("aliases", ())
             if isinstance(declared_aliases, str) or not isinstance(declared_aliases, list | tuple):
@@ -183,9 +183,9 @@ class StandardAnnotationMeta(ABCMeta):
                 cls.is_symmetric = True
 
             cls.level = Level(cls.level)
-            assert (
-                cls.n_body != 0 or cls.level == Level.SYSTEM
-            ), "0-body StandardAnnotations must use level=Level.SYSTEM."
+            assert cls.n_body != 0 or cls.level == Level.SYSTEM, (
+                "0-body StandardAnnotations must use level=Level.SYSTEM."
+            )
 
             # Eagerly compute and cache the canonical storage name.
             cls.full_name = cls.get_full_name()
@@ -199,8 +199,7 @@ class StandardAnnotationMeta(ABCMeta):
             for candidate in (annotation_name, cls.full_name, *cls.aliases):
                 if existing := claimed.get(candidate):
                     raise ValueError(
-                        f"StandardAnnotation name or alias '{candidate}' is already registered to "
-                        f"{existing.__name__}."
+                        f"StandardAnnotation name or alias '{candidate}' is already registered to {existing.__name__}."
                     )
 
             # Register in shared registry
@@ -571,7 +570,7 @@ class AnnotationRegistryAccessor:
             return self._registry[name]
         except KeyError:
             raise AttributeError(
-                f"No {self._entry_kind} named '{name}' is registered. " f"Available {self._entry_kind}s: {self.list()}"
+                f"No {self._entry_kind} named '{name}' is registered. Available {self._entry_kind}s: {self.list()}"
             ) from None
 
     def list(self) -> list[str]:

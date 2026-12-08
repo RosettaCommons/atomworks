@@ -122,9 +122,9 @@ def generate_conformers(
         Improve Conformation Generation", JCIM, 2015.
     """
     # Ensure that all properties are being pickled (needed when we use timeout)
-    assert (
-        Chem.GetDefaultPickleProperties() == Chem.PropertyPickleOptions.AllProps
-    ), "Default pickle properties are not set to all properties. Annotation loss will occur."
+    assert Chem.GetDefaultPickleProperties() == Chem.PropertyPickleOptions.AllProps, (
+        "Default pickle properties are not set to all properties. Annotation loss will occur."
+    )
     assert attempts_with_distance_geometry > 0, "Attempts with distance geometry must be greater than 0."
     assert attempts_with_random_coordinates > 0, "Attempts with random coordinates must be greater than 0."
 
@@ -228,7 +228,7 @@ def optimize_conformers(
     return mol
 
 
-# We sometimes want to exclude centers with sulphur and oxygen (e.g., when in phosphates or sulphates) as they may interconvert
+# Equivalent terminal O/S atoms can exchange protonation and bond order.
 _TETRAHEDRAL_EXCLUDE_ELEMENTS = {15, 16}
 _PLANARITY_THRESHOLD = 0.05
 
@@ -237,19 +237,28 @@ def _is_false_positive_tetrahedral(atom: Chem.Atom, mol: Mol) -> bool:
     """Detect false-positive tetrahedral assignments.
 
     Excludes:
-    - P/S bonded to 2+ oxygens (phosphate/sulfate).
+    - P/S bonded to 2+ terminal oxygens or 2+ terminal sulfurs (ignoring H/metal neighbors).
     - Ring atoms bonded to a metal (η-coordinated aromatics).
     - Near-planar centers (normalized triple product < threshold).
     """
     # Get the neighbors of the atom along with their indices
     neighbors = [(b.GetOtherAtom(atom), b.GetOtherAtomIdx(atom.GetIdx())) for b in atom.GetBonds()]
 
-    if (
-        atom.GetAtomicNum() in _TETRAHEDRAL_EXCLUDE_ELEMENTS
-        and sum(1 for a, _ in neighbors if a.GetAtomicNum() == 8) >= 2
-    ):
-        # Case: P/S bonded to 2+ oxygens (e.g., in a phosphate or sulphate) often interconvert between stereoisomers
-        return True
+    if atom.GetAtomicNum() in _TETRAHEDRAL_EXCLUDE_ELEMENTS:
+        # Ester oxygens can distinguish stable stereocenters, e.g. sofosbuvir's phosphorus.
+        terminal_counts = {8: 0, 16: 0}
+        for neighbor, _ in neighbors:
+            element = neighbor.GetAtomicNum()
+            if element not in terminal_counts:
+                continue
+            nonmetal_neighbors = sum(
+                other.GetAtomicNum() > 1 and other.GetSymbol().upper() not in METAL_ELEMENTS
+                for other in neighbor.GetNeighbors()
+            )
+            if nonmetal_neighbors == 1:
+                terminal_counts[element] += 1
+        if any(count >= 2 for count in terminal_counts.values()):
+            return True
 
     if atom.GetIsAromatic() and any(a.GetSymbol().upper() in METAL_ELEMENTS for a, _ in neighbors):
         # Case: Aromatic ring atoms bonded to a metal (η-coordinated aromatics, e.g. ferrocene Cp) can be
@@ -378,9 +387,9 @@ def find_automorphisms_with_rdkit(
         `RDKit Mailman Discussion <https://sourceforge.net/p/rdkit/mailman/message/27897393/>`_
 
     Example:
-        >>> from openbabel import pybel
-        >>> mol = pybel.readstring("smi", "c1c(O)cccc1(O)").OBMol
-        >>> automorphisms = find_automorphisms(mol)
+        >>> from atomworks.io.tools.rdkit import smiles_to_rdkit
+        >>> mol = smiles_to_rdkit("c1c(O)cccc1(O)", generate_conformers=False)
+        >>> automorphisms = find_automorphisms_with_rdkit(mol)
         >>> print(automorphisms)
             [[[0 0]
               [1 1]
@@ -481,7 +490,7 @@ def sample_rdkit_conformer_for_atom_array(
     except (TimeoutError, RuntimeError):
         set_coord_if_available = False
         logger.warning(
-            f"Failed to generate {n_conformers} conformers for {atom_array.res_name[0]}. " "Coordinates will be NaN."
+            f"Failed to generate {n_conformers} conformers for {atom_array.res_name[0]}. Coordinates will be NaN."
         )
 
     new_atom_array = atom_array_from_rdkit(
@@ -737,7 +746,7 @@ def get_rdkit_chiral_centers(rdkit_mols: dict[str, Mol], *, tetrahedral_only: bo
 
     for resname, rdmol in rdkit_mols.items():
         try:
-            # Get the chiral centers (returned are the indices of the chiral center atoms within the `obmol` object)
+            # Get the chiral centers (returned are the indices of the chiral center atoms within the `rdmol` object)
             chiral_centers[resname] = get_chiral_centers(rdmol, tetrahedral_only=tetrahedral_only)
 
         except Exception as e:

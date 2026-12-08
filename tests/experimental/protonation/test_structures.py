@@ -312,7 +312,7 @@ def test_standard_side_chains_take_their_state_at_ph_7_4(name):
     ("name", "res_name", "atoms", "linked", "n_h", "charge", "overrides"),
     _padded(ATOM_STATES, 7),
     ids=[
-        f"{r[0]}-{r[1]}-{'+'.join(r[2] or ('all',))}{ {None: '', True: '-linked', False: '-free'}[r[3]]}"
+        f"{r[0]}-{r[1]}-{'+'.join(r[2] or ('all',))}{ {None: '', True: '-linked', False: '-free'}[r[3]] }"
         for r in ATOM_STATES
     ],
 )

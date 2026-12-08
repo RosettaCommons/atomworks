@@ -224,9 +224,7 @@ def add_missing_atoms_for_chain(
     if atom_array is None:
         # From-scratch: no existing atoms, every residue will be CASE 1
         if chain_id is None or chain_type is None:
-            raise ValueError(
-                "_add_missing_atoms_for_chain requires chain_id and chain_type " "when atom_array is None."
-            )
+            raise ValueError("_add_missing_atoms_for_chain requires chain_id and chain_type when atom_array is None.")
 
         # ... defaults
         chain_indices = np.array([], dtype=int)
@@ -248,9 +246,9 @@ def add_missing_atoms_for_chain(
         # Extract chain_id from first atom in chain
         inferred_chain_id = atom_array.chain_id[chain_indices[0]]
         if chain_id is not None:
-            assert (
-                chain_id == inferred_chain_id
-            ), f"chain_id mismatch: provided {chain_id!r} but atom_array has {inferred_chain_id!r}"
+            assert chain_id == inferred_chain_id, (
+                f"chain_id mismatch: provided {chain_id!r} but atom_array has {inferred_chain_id!r}"
+            )
         chain_id = inferred_chain_id
 
         # +--- Compute within-chain residue boundaries ----+
@@ -288,9 +286,9 @@ def add_missing_atoms_for_chain(
 
         if chain_type is not None:
             if "chain_type" in chain_level_annots:
-                assert (
-                    ChainType.as_enum(chain_level_annots["chain_type"]) == chain_type
-                ), f"chain_type mismatch for chain {chain_id}: provided {chain_type!r} but atom_array has {ChainType.as_enum(chain_level_annots['chain_type'])!r}"
+                assert ChainType.as_enum(chain_level_annots["chain_type"]) == chain_type, (
+                    f"chain_type mismatch for chain {chain_id}: provided {chain_type!r} but atom_array has {ChainType.as_enum(chain_level_annots['chain_type'])!r}"
+                )
             chain_level_annots["chain_type"] = np.int8(chain_type)
             chain_level_annots["is_polymer"] = chain_type.is_polymer()
         elif "chain_type" not in chain_level_annots:
@@ -330,8 +328,7 @@ def add_missing_atoms_for_chain(
             # Validate residue name
             actual_res_name = atom_array.res_name[chain_indices[local_start]]
             assert actual_res_name == ccd_code, (
-                f"Mismatch: residue ID {res_id} in chain {chain_id} "
-                f"has name {actual_res_name} instead of {ccd_code}"
+                f"Mismatch: residue ID {res_id} in chain {chain_id} has name {actual_res_name} instead of {ccd_code}"
             )
 
             # Extract atom names
@@ -500,9 +497,9 @@ def add_missing_atoms(
 
         # Get the actual chain_id for looking up sequence in chain_info_dict
         chain_id = atom_array.chain_id[np.where(chain_mask)[0][0]]
-        assert (
-            chain_id in chain_info_dict
-        ), f"Chain ID {chain_id} (from chain_identifier {chain_identifier}) not found in chain_info_dict!"
+        assert chain_id in chain_info_dict, (
+            f"Chain ID {chain_id} (from chain_identifier {chain_identifier}) not found in chain_info_dict!"
+        )
 
         # Extract sequence info
         chain_info = chain_info_dict[chain_id]

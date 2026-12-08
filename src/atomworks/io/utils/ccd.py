@@ -1259,7 +1259,7 @@ def register_custom_ccd_entry(code: str, atom_array: struc.AtomArray) -> None:
     with _ccd_registry_lock:
         if code in _ccd_registry:
             logger.warning(
-                f"Overwriting existing custom CCD entry for '{code}' in registry. " "Previous entry will be replaced."
+                f"Overwriting existing custom CCD entry for '{code}' in registry. Previous entry will be replaced."
             )
         _ccd_registry[code] = entry
 

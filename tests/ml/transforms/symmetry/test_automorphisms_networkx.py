@@ -60,7 +60,7 @@ def test_manual_generate_automorphs_with_networkx():
     Test the generate_automorphisms_from_atom_array_with_networkx function on a few residues with known automorphisms.
     """
     # +---------------- ASP ----------------+
-    # ASP has four automorphisms, all of which occur due to resonance (and thus would not be detected by RDKit or OpenBabel)
+    # ASP has four resonance-aware automorphisms that RDKit does not detect.
     residue_atom_array = struc.info.residue(
         "ASP"
     )  # Aspartate - 4 automorphisms (two sets of equivalent oxygens, given resonane)
@@ -137,44 +137,44 @@ def test_find_automorphisms_within_entire_structure(pdb_id: str):
             assert len(automorphism) == 2, "Arginine should have 2 automorphisms."
             changing_column_indices = get_indices_of_non_constant_columns(automorphism)
             n_element = ELEMENT_NAME_TO_ATOMIC_NUMBER["N"]
-            assert np.all(
-                residue.atomic_number[changing_column_indices] == n_element
-            ), "All automorphisms of Arginine should involve nitrogens."
+            assert np.all(residue.atomic_number[changing_column_indices] == n_element), (
+                "All automorphisms of Arginine should involve nitrogens."
+            )
         # ...if it's a tyrosine, there should be 2 automorphisms, all involving carbons
         if residue_name == "TYR":
             assert len(automorphism) == 2, "Tyrosine should have 2 automorphisms (carbons must swap together)"
             changing_column_indices = get_indices_of_non_constant_columns(automorphism)
             n_element = ELEMENT_NAME_TO_ATOMIC_NUMBER["C"]
-            assert np.all(
-                residue.atomic_number[changing_column_indices] == n_element
-            ), "All automorphisms of Tyrosine should involve carbons."
+            assert np.all(residue.atomic_number[changing_column_indices] == n_element), (
+                "All automorphisms of Tyrosine should involve carbons."
+            )
         # ...isoleucine should have no automorphisms
         if residue_name == "ILE":
             assert len(automorphism) == 1, "Isoleucine should have no automorphisms."
 
         # ... backbone atoms only look swappable once the peptide bonds are severed
         moved_atom_names = residue.atom_name[get_indices_of_non_constant_columns(automorphism)]
-        assert not (
-            set(moved_atom_names) & {"N", "CA", "C", "O"}
-        ), f"{residue_name} automorphism permutes backbone atoms {moved_atom_names}."
+        assert not (set(moved_atom_names) & {"N", "CA", "C", "O"}), (
+            f"{residue_name} automorphism permutes backbone atoms {moved_atom_names}."
+        )
 
         # ... calculate automorphisms (colored as in `find_automorphisms_with_networkx`)
         local_automorphisms = generate_automorphisms_from_atom_array_with_networkx(
             residue, node_features=["element", "n_heavy_neighbors"]
         )
 
-        assert len(local_automorphisms) == len(
-            automorphism
-        ), "Unequal automorphism numbers; likely due to incorrect indexing."
+        assert len(local_automorphisms) == len(automorphism), (
+            "Unequal automorphism numbers; likely due to incorrect indexing."
+        )
 
         for local_automorphism in local_automorphisms:
             # ...map to the global frame, as given by the first row of the automorphism
             mapped_automorphism = automorphism[0][local_automorphism]
 
             # ...check that the automorphism is present
-            assert array_in_list(
-                mapped_automorphism, automorphism
-            ), "Automorphism not found in global automorphism list."
+            assert array_in_list(mapped_automorphism, automorphism), (
+                "Automorphism not found in global automorphism list."
+            )
 
 
 @pytest.mark.benchmark(group="find_automorphisms")
