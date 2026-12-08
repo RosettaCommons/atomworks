@@ -60,9 +60,9 @@ def get_group_instance_starts(array: AtomArray, group_by: str, add_exclusive_sto
     Returns:
     - np.ndarray: An array of indices indicating the beginning of each group instance.
     """
-    assert group_by in array.get_annotation_categories(), (
-        f"Annotation '{group_by}' not found in atom array when trying to get group starts"
-    )
+    assert (
+        group_by in array.get_annotation_categories()
+    ), f"Annotation '{group_by}' not found in atom array when trying to get group starts"
     group_annotation = array.get_annotation(group_by)
 
     # This is true at indices where the group annotation changes
@@ -427,9 +427,9 @@ def copy_annotation(atom_array: AtomArray, annotation_to_copy: str, new_annotati
         updated_atom_array = copy_annotation(atom_array, "coord", "coord_to_be_noised")
     """
 
-    assert new_annotation not in atom_array.get_annotation_categories() and new_annotation != "coord", (
-        f"Annotation {new_annotation} already exists in the AtomArray."
-    )
+    assert (
+        new_annotation not in atom_array.get_annotation_categories() and new_annotation != "coord"
+    ), f"Annotation {new_annotation} already exists in the AtomArray."
 
     if annotation_to_copy == "coord":
         # We must handle the special case of copying the coordinates (since "coord" is not technically an annotation)
@@ -448,12 +448,12 @@ class CopyAnnotation(Transform):
         self.new_annotation = new_annotation
 
     def check_input(self, data: dict) -> None:
-        assert has_annotation(data["atom_array"], self.annotation_to_copy), (
-            f"Annotation {self.annotation_to_copy} does not exist in the AtomArray."
-        )
-        assert not has_annotation(data["atom_array"], self.new_annotation), (
-            f"Annotation {self.new_annotation} already exists in the AtomArray."
-        )
+        assert has_annotation(
+            data["atom_array"], self.annotation_to_copy
+        ), f"Annotation {self.annotation_to_copy} does not exist in the AtomArray."
+        assert not has_annotation(
+            data["atom_array"], self.new_annotation
+        ), f"Annotation {self.new_annotation} already exists in the AtomArray."
 
     def forward(self, data: dict) -> dict:
         data["atom_array"] = copy_annotation(

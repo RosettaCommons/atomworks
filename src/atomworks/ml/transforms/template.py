@@ -141,9 +141,9 @@ class RF2AATemplate:
         return self
 
     def to_atom_array(self, template_idx: int) -> AtomArray:
-        assert isinstance(template_idx, int) and 0 <= template_idx <= self.n_templates - 1, (
-            f"template_idx must be an int between 0 and {self.n_templates - 1}, got {template_idx}"
-        )
+        assert (
+            isinstance(template_idx, int) and 0 <= template_idx <= self.n_templates - 1
+        ), f"template_idx must be an int between 0 and {self.n_templates - 1}, got {template_idx}"
 
         # Get pdb_id and chain_id
         template_id = self.ids[template_idx]
@@ -299,18 +299,18 @@ class AddRFTemplates(Transform):
             AssertionError: If `n_template` is not a positive integer.
             AssertionError: If `min_template_length` is not a non-negative integer.
         """
-        assert 0.0 <= min_seq_similarity <= 100.0, (
-            f"min_seq_similarity must be between 0.0 and 100.0, got {min_seq_similarity}"
-        )
-        assert 0.0 <= max_seq_similarity <= 100.0, (
-            f"max_seq_similarity must be between 0.0 and 100.0, got {max_seq_similarity}"
-        )
-        assert isinstance(max_n_template, int) and max_n_template > 0, (
-            f"max_n_template must be a positive integer, got {max_n_template}"
-        )
-        assert isinstance(min_template_length, int) and min_template_length >= 0, (
-            f"min_template_length must be a non-negative integer, got {min_template_length}"
-        )
+        assert (
+            0.0 <= min_seq_similarity <= 100.0
+        ), f"min_seq_similarity must be between 0.0 and 100.0, got {min_seq_similarity}"
+        assert (
+            0.0 <= max_seq_similarity <= 100.0
+        ), f"max_seq_similarity must be between 0.0 and 100.0, got {max_seq_similarity}"
+        assert (
+            isinstance(max_n_template, int) and max_n_template > 0
+        ), f"max_n_template must be a positive integer, got {max_n_template}"
+        assert (
+            isinstance(min_template_length, int) and min_template_length >= 0
+        ), f"min_template_length must be a non-negative integer, got {min_template_length}"
 
         self.n_template = max_n_template
         self.pick_top = pick_top

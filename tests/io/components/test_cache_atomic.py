@@ -22,6 +22,6 @@ def test_cache_write_is_atomic(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     with pytest.raises(KeyboardInterrupt, match="interrupted while writing the cache"):
         parse(TEST_DATA_DIR / "io" / "2hhb.cif.gz", config=config)
 
-    assert not any(path.is_file() for path in tmp_path.rglob("*")), (
-        "an interrupted write left a cache or temporary file"
-    )
+    assert not any(
+        path.is_file() for path in tmp_path.rglob("*")
+    ), "an interrupted write left a cache or temporary file"

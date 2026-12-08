@@ -39,7 +39,7 @@ def _ensure_mol(mol_or_atom_array: Mol | AtomArray) -> Mol:
 def _check_posebusters_available() -> None:
     if PoseBusters is None:
         raise ImportError(
-            "posebusters is required for PoseBusters validation. Install it with: pip install posebusters"
+            "posebusters is required for PoseBusters validation. " "Install it with: pip install posebusters"
         )
 
 

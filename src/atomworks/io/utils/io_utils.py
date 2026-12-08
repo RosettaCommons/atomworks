@@ -830,9 +830,9 @@ def _build_entity_categories(
 
     atom_array = _ensure_entity_id(atom_array)
 
-    assert "chain_id" in atom_array.get_annotation_categories(), (
-        "`chain_id` annotation is required to build entity categories."
-    )
+    assert (
+        "chain_id" in atom_array.get_annotation_categories()
+    ), "`chain_id` annotation is required to build entity categories."
     chain_info = build_chain_info(atom_array)
 
     # Build entity→chains mapping
@@ -961,9 +961,9 @@ def _disambiguate_via_chain_iid(
     structure: AtomArray,
 ) -> AtomArray:
     """Replace chain_id with chain_iid to make chains unique."""
-    assert "chain_iid" in structure.get_annotation_categories(), (
-        "chain_iid annotation must be present for chain_iid disambiguation."
-    )
+    assert (
+        "chain_iid" in structure.get_annotation_categories()
+    ), "chain_iid annotation must be present for chain_iid disambiguation."
     structure.chain_id = structure.chain_iid
     return structure
 

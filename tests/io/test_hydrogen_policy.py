@@ -27,15 +27,15 @@ def test_nhyd_invariant(pdb_id):
 
     # hydrogen_policy="keep": nhyd must NOT be present
     aa_keep = parse(path, config=ParseConfig(hydrogen_policy="keep", add_missing_atoms=True))["asym_unit"][0]
-    assert "nhyd" not in aa_keep.get_annotation_categories(), (
-        f"{pdb_id} keep: 'nhyd' should not be set when explicit H atoms are present"
-    )
+    assert (
+        "nhyd" not in aa_keep.get_annotation_categories()
+    ), f"{pdb_id} keep: 'nhyd' should not be set when explicit H atoms are present"
 
     # hydrogen_policy="remove": nhyd must BE present and no explicit H atoms
     aa_remove = parse(path, config=ParseConfig(hydrogen_policy="remove", add_missing_atoms=True))["asym_unit"][0]
-    assert "nhyd" in aa_remove.get_annotation_categories(), (
-        f"{pdb_id} remove: 'nhyd' should be set when H atoms are implicit"
-    )
+    assert (
+        "nhyd" in aa_remove.get_annotation_categories()
+    ), f"{pdb_id} remove: 'nhyd' should be set when H atoms are implicit"
     has_explicit_h = np.isin(aa_remove.element, ["H", "D"]).any()
     assert not has_explicit_h, f"{pdb_id} remove: explicit H atoms found despite nhyd being set"
 

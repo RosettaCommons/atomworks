@@ -72,7 +72,7 @@ def add_cluster_column(
         df[output_column] = df["_seq_hash"].map(cluster_lookup)
         df = df.drop(columns=["_seq_hash"])
 
-    logger.info(f"Added {output_column} column ({config.cluster_identity * 100:.0f}% identity)")
+    logger.info(f"Added {output_column} column ({config.cluster_identity*100:.0f}% identity)")
     return df
 
 

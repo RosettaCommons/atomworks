@@ -56,7 +56,9 @@ class TestMolecularEquivalence:
         inchi_canonical = _inchi_from_inchi_string(inchi)
 
         assert inchi_from_ccd == inchi_canonical, (
-            f"Canonical InChI mismatch for {ccd_code}:\n  from CCD:   {inchi_from_ccd}\n  from InChI: {inchi_canonical}"
+            f"Canonical InChI mismatch for {ccd_code}:\n"
+            f"  from CCD:   {inchi_from_ccd}\n"
+            f"  from InChI: {inchi_canonical}"
         )
 
     @pytest.fixture(scope="class")
@@ -100,7 +102,9 @@ class TestMolecularEquivalence:
                 inchi_from_ccd = _inchi_from_ccd_array(ccd_arr)
                 inchi_canonical = _inchi_from_inchi_string(inchi)
                 assert inchi_from_ccd == inchi_canonical, (
-                    f"Canonical InChI mismatch:\n  from CCD:   {inchi_from_ccd}\n  from InChI: {inchi_canonical}"
+                    f"Canonical InChI mismatch:\n"
+                    f"  from CCD:   {inchi_from_ccd}\n"
+                    f"  from InChI: {inchi_canonical}"
                 )
             except Exception as e:
                 failures.append(f"{ccd_code}: {e}")
