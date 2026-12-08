@@ -41,7 +41,7 @@ class ConditionMeta(StandardAnnotationMeta):
 
     _condition_registry: ClassVar[dict[str, type[ConditionBase]]] = {}
 
-    def __new__(meta, name: str, bases: tuple[type, ...], namespace: dict[str, Any], **kwargs):
+    def __new__(meta, name: str, bases: tuple[type, ...], namespace: dict[str, Any], **kwargs):  # noqa: N804
         cls = super().__new__(meta, name, bases, namespace, **kwargs)
 
         annotation_name = namespace.get("name")

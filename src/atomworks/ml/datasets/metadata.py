@@ -253,7 +253,9 @@ class SequentialMetadataIndex:
 
     def get_row(self, idx: int) -> pd.Series:
         """Not available — ``SequentialMetadataIndex`` has no row data."""
-        raise NotImplementedError("SequentialMetadataIndex has no row data. Provide a metadata file to use get_row().")
+        raise NotImplementedError(
+            "SequentialMetadataIndex has no row data. " "Provide a metadata file to use get_row()."
+        )
 
     def get_example_id(self, idx: int) -> str:
         return str(idx)

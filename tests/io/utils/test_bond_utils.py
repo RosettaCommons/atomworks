@@ -225,9 +225,9 @@ def test_resolve_leaving_atoms_handles_nucleophilic_additions(pdb_id: str):
     # OAD is an oxygen on 4PA-701 whose C=O bond was downgraded to C-O, making it an alkoxide (charge=-1).
     oad_mask = (atom_array.atom_name == "OAD") & (atom_array.res_name == "4PA")
     assert oad_mask.any(), "OAD atom not found in 4PA residue"
-    assert np.all(atom_array.charge[oad_mask] == -1), (
-        f"OAD should have charge=-1 after C=O->C-O correction, got {atom_array.charge[oad_mask]}"
-    )
+    assert np.all(
+        atom_array.charge[oad_mask] == -1
+    ), f"OAD should have charge=-1 after C=O->C-O correction, got {atom_array.charge[oad_mask]}"
 
 
 def _count_bonded_hydrogens(atom_array: AtomArray, atom_idx: int) -> int:

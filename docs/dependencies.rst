@@ -38,10 +38,12 @@ For development with notebooks, install ``atomworks[dev,notebooks]``.
 For the full documented API build, install ``atomworks[docs,ase]``.
 For raw ``LmdbDataset`` files without ASE, install ``atomworks[ml]`` and ``lmdb``.
 
-The developer extra pins Ruff 0.12.12. Its MIT license reflects the upstream
-`licensing clarification <https://github.com/astral-sh/ruff/pull/20222>`_: rules
-independently implemented for compatibility are distinct from reused source
-code. This removes the ambiguous GPL attribution in the old 0.8.3 wheel.
+The developer extra pins Ruff 0.8.3 to retain the established development
+formatting standard. Ruff is MIT-licensed. Its older license file includes
+an ambiguous GPL attribution; the upstream
+`licensing clarification <https://github.com/astral-sh/ruff/pull/20222>`_
+distinguishes independently implemented rule compatibility from reused
+source code.
 
 Why some dependencies remain required
 -------------------------------------

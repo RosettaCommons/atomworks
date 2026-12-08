@@ -80,7 +80,7 @@ def _add_transformation_id_to_struct_conn(
     transformation_id = atom_array.transformation_id
     for i in range(2):
         atom_indices = bond_array[:, i]
-        struct_conn[f"ptnr{i + 1}_transformation_id"] = transformation_id[atom_indices].astype(str)
+        struct_conn[f"ptnr{i+1}_transformation_id"] = transformation_id[atom_indices].astype(str)
 
 
 def _add_query_mask_idxs_methods() -> None:

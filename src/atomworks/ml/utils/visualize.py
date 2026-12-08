@@ -238,7 +238,7 @@ def get_atom_array_style_cmd(
             if len(constraint_data) > 0:
                 _atom_idxs = np.unique(constraint_data[:, :2].flatten()).astype(int)
                 _atom_ids = atom_ids[_atom_idxs]
-                _selection = f"{obj} and id {'+'.join(str(id) for id in _atom_ids)}"
+                _selection = f'{obj} and id {"+".join(str(id) for id in _atom_ids)}'
                 commands.extend(
                     [
                         f"delete m2d_{obj}",
@@ -287,7 +287,7 @@ def get_atom_array_style_cmd(
         if segment_mask.any():
             segment_indices = np.where(segment_mask)[0]
             segment_atom_ids = atom_ids[segment_indices]
-            segment_sel = f"model {obj} and id {'+'.join(str(i) for i in segment_atom_ids)}"
+            segment_sel = f'model {obj} and id {"+".join(str(i) for i in segment_atom_ids)}'
             commands.extend(
                 [
                     f"select {obj}_segments, {segment_sel}",
@@ -326,10 +326,10 @@ def get_atom_array_style_cmd(
         # enable=0: create the selection without activating it, so a condition
         # mask never masquerades as the live ``sele`` selection.
         if cond.level == Level.ATOM:
-            _selection = f"model {obj} and id {'+'.join(str(id) for id in _atom_ids)}"
+            _selection = f'model {obj} and id {"+".join(str(id) for id in _atom_ids)}'
             commands.append(f"select {sel_name}, {_selection}, enable=0")
         elif cond.level == Level.RESIDUE or cond.level == Level.TOKEN:
-            _selection = f"model {obj} and byres (id {'+'.join(str(id) for id in _atom_ids)})"
+            _selection = f'model {obj} and byres (id {"+".join(str(id) for id in _atom_ids)})'
             commands.append(f"select {sel_name}, {_selection}, enable=0")
 
     return "\n".join(commands)

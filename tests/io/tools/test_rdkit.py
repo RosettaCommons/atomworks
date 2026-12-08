@@ -322,12 +322,12 @@ def test_chirality_detection_from_ccd():
             assert Chem.FindMolChiralCenters(ccd_code_to_rdkit(aa)) == [(1, "S")]
 
     # Check a handful of non-standard amino acids
-    assert Chem.FindMolChiralCenters(ccd_code_to_rdkit("DAL")) == [(1, "R")], (
-        "D-alanine should have a R configuration at the CA atom"
-    )
-    assert Chem.FindMolChiralCenters(ccd_code_to_rdkit("DCY")) == [(1, "S")], (
-        "D-cystine should have a S configuration at the CA atom"
-    )
+    assert Chem.FindMolChiralCenters(ccd_code_to_rdkit("DAL")) == [
+        (1, "R")
+    ], "D-alanine should have a R configuration at the CA atom"
+    assert Chem.FindMolChiralCenters(ccd_code_to_rdkit("DCY")) == [
+        (1, "S")
+    ], "D-cystine should have a S configuration at the CA atom"
     assert Chem.FindMolChiralCenters(ccd_code_to_rdkit("DTH")) == [
         (1, "R"),
         (2, "S"),
@@ -439,7 +439,7 @@ def test_atom_array_to_rdkit_bond_inference(ccd_code: str):
     charge_with_bonds = int(result_with_bonds.charge.sum())
     charge_inferred = int(result_inferred.charge.sum())
     assert charge_with_bonds == charge_inferred, (
-        f"{ccd_code}: Total charge differs - with bonds: {charge_with_bonds}, inferred: {charge_inferred}"
+        f"{ccd_code}: Total charge differs - " f"with bonds: {charge_with_bonds}, inferred: {charge_inferred}"
     )
 
     # (b) Bond connectivity is the same
@@ -453,14 +453,14 @@ def test_atom_array_to_rdkit_bond_inference(ccd_code: str):
 
     # (c) Hybridization is the same
     specified_mask = result_with_bonds.hyb != -1  # Only compare atoms with specified hybridization
-    assert np.array_equal(result_with_bonds.hyb[specified_mask], result_inferred.hyb[specified_mask]), (
-        f"{ccd_code}: Hybridization differs"
-    )
+    assert np.array_equal(
+        result_with_bonds.hyb[specified_mask], result_inferred.hyb[specified_mask]
+    ), f"{ccd_code}: Hybridization differs"
 
     # (d) Aromaticity is the same
-    assert np.array_equal(result_with_bonds.is_aromatic, result_inferred.is_aromatic), (
-        f"{ccd_code}: Aromaticity differs"
-    )
+    assert np.array_equal(
+        result_with_bonds.is_aromatic, result_inferred.is_aromatic
+    ), f"{ccd_code}: Aromaticity differs"
 
 
 def _get_bond_connectivity(bonds: struc.BondList | None) -> set[tuple[int, int]]:

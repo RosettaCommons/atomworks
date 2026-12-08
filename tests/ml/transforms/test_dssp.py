@@ -86,14 +86,14 @@ def check_dssp_annotations(atom_array):
     # Protein tokens with valid DSSP should have non-NON_PROTEIN groups
     protein_valid_mask = protein_token_mask & token_sse_is_valid
     if np.any(protein_valid_mask):
-        assert np.all(token_dssp_groups[protein_valid_mask] != SSEnum.NON_PROTEIN), (
-            "Protein tokens with valid DSSP must have non-NON_PROTEIN groups"
-        )
+        assert np.all(
+            token_dssp_groups[protein_valid_mask] != SSEnum.NON_PROTEIN
+        ), "Protein tokens with valid DSSP must have non-NON_PROTEIN groups"
 
     # All non-protein tokens should have NON_PROTEIN group
-    assert np.all(token_dssp_groups[~protein_token_mask] == SSEnum.NON_PROTEIN), (
-        "All non-protein tokens must have NON_PROTEIN DSSP group"
-    )
+    assert np.all(
+        token_dssp_groups[~protein_token_mask] == SSEnum.NON_PROTEIN
+    ), "All non-protein tokens must have NON_PROTEIN DSSP group"
 
     # All non-protein tokens should have is_valid False
     assert np.all(~token_sse_is_valid[~protein_token_mask]), "All non-protein tokens must have dssp_sse_is_valid False"

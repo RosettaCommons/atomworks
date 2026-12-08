@@ -605,9 +605,9 @@ def realize_expandable_segments(
 
     # Sentinels are atoms where the segment mask is True and res_name is not yet realized (not MASKED stubs)
     is_sentinel = S_SEGMIN.mask(array) & (array.res_name != MASKED)
-    assert np.array_equal(S_SEGMIN.mask(array), S_SEGMAX.mask(array)), (
-        "S_SEGMIN and S_SEGMAX masks must agree on every atom."
-    )
+    assert np.array_equal(
+        S_SEGMIN.mask(array), S_SEGMAX.mask(array)
+    ), "S_SEGMIN and S_SEGMAX masks must agree on every atom."
 
     if not np.any(is_sentinel):
         return array
@@ -749,9 +749,9 @@ def collapse_expandable_segments(array: AtomArrayPlus) -> AtomArrayPlus:
     if not S_SEGMIN.has_annotation(array):
         return array
 
-    assert np.array_equal(S_SEGMIN.mask(array), S_SEGMAX.mask(array)), (
-        "S_SEGMIN and S_SEGMAX masks must agree on every atom."
-    )
+    assert np.array_equal(
+        S_SEGMIN.mask(array), S_SEGMAX.mask(array)
+    ), "S_SEGMIN and S_SEGMAX masks must agree on every atom."
 
     is_segment = S_SEGMIN.mask(array) & (array.res_name == MASKED)
 

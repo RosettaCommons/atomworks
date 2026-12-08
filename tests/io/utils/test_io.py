@@ -578,9 +578,9 @@ def test_struct_oper_roundtrip(pdb_id: str):
     result_asym = parse(
         source, config=ParseConfig(hydrogen_policy="remove", build_assembly=None, add_missing_atoms=True)
     )
-    assert "transformation_id" not in result_asym["asym_unit"][0].get_annotation_categories(), (
-        "transformation_id should not be present without assembly building"
-    )
+    assert (
+        "transformation_id" not in result_asym["asym_unit"][0].get_annotation_categories()
+    ), "transformation_id should not be present without assembly building"
 
     with tempfile.TemporaryDirectory() as tmp_dir:
         cif_path = Path(tmp_dir) / "roundtrip.cif"

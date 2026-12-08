@@ -60,9 +60,9 @@ def test_find_contacts(test_case: dict[str, Any]):
 
         # Check total contact count
         total_contacts = sum(c["num_contacts"] for c in pn_unit.contacting_pn_unit_iids)
-        assert total_contacts == example["num_contacts"], (
-            f"Expected {example['num_contacts']} contacts, got {total_contacts}"
-        )
+        assert (
+            total_contacts == example["num_contacts"]
+        ), f"Expected {example['num_contacts']} contacts, got {total_contacts}"
 
 
 if __name__ == "__main__":

@@ -190,9 +190,9 @@ def _assert_ref_pos_matches_ground_truth(
     mask: np.ndarray,
 ) -> None:
     """Assert that the reference positions are correctly aligned with the ground truth."""
-    assert not np.any(np.isclose(ref_pos, ground_truth_coord)), (
-        "Reference positions should differ from atom array coordinates under a transformation."
-    )
+    assert not np.any(
+        np.isclose(ref_pos, ground_truth_coord)
+    ), "Reference positions should differ from atom array coordinates under a transformation."
 
     # Assert similar distances in masked positions
     dist1 = np.linalg.norm(ground_truth_coord[mask][:, None] - ground_truth_coord[mask], axis=2)
@@ -246,17 +246,16 @@ def test_random_apply_ground_truth_conformer_by_chain_type(seed: int = 42):
 
     # Assert that all polymer atoms have the IGNORE policy
     polymer_mask = atom_array.is_polymer
-    assert np.all(atom_array.ground_truth_conformer_policy[polymer_mask] == GroundTruthConformerPolicy.IGNORE), (
-        f"Expected all polymer atoms to have IGNORE policy, but got {atom_array.ground_truth_conformer_policy[polymer_mask]}"
-    )
+    assert np.all(
+        atom_array.ground_truth_conformer_policy[polymer_mask] == GroundTruthConformerPolicy.IGNORE
+    ), f"Expected all polymer atoms to have IGNORE policy, but got {atom_array.ground_truth_conformer_policy[polymer_mask]}"
 
     # Assert that most non-polymer atoms have the REPLACE policy...
     non_polymer_mask = ~polymer_mask
-    assert np.sum(
-        atom_array.ground_truth_conformer_policy[non_polymer_mask] == GroundTruthConformerPolicy.REPLACE
-    ) > 0.5 * np.sum(non_polymer_mask), (
-        f"Expected most non-polymer atoms to have REPLACE policy, but got {np.sum(atom_array.ground_truth_conformer_policy[non_polymer_mask] == GroundTruthConformerPolicy.REPLACE)}"
-    )
+    assert (
+        np.sum(atom_array.ground_truth_conformer_policy[non_polymer_mask] == GroundTruthConformerPolicy.REPLACE)
+        > 0.5 * np.sum(non_polymer_mask)
+    ), f"Expected most non-polymer atoms to have REPLACE policy, but got {np.sum(atom_array.ground_truth_conformer_policy[non_polymer_mask] == GroundTruthConformerPolicy.REPLACE)}"
     # ... but not all
     assert np.any(atom_array.ground_truth_conformer_policy[non_polymer_mask] == GroundTruthConformerPolicy.IGNORE)
 
@@ -359,9 +358,9 @@ def test_ref_space_uid():
     pipe = GetAF3ReferenceMoleculeFeatures(apply_random_rotation_and_translation=True)
     out = pipe({"atom_array": atom_array})
 
-    assert np.all(out["feats"]["ref_space_uid"] == expected_ref_space_uid), (
-        f"{out['feats']['ref_space_uid']}, but expected {expected_ref_space_uid}"
-    )
+    assert np.all(
+        out["feats"]["ref_space_uid"] == expected_ref_space_uid
+    ), f"{out['feats']['ref_space_uid']}, but expected {expected_ref_space_uid}"
 
 
 def test_max_conformers_per_residue_functionality():

@@ -47,9 +47,9 @@ def test_ensure_annotations_basic(atom_array):
 
         # Check that annotation has correct shape
         annotation_data = atom_array.get_annotation(annot)
-        assert len(annotation_data) == atom_array.array_length(), (
-            f"Annotation '{annot}' should have same length as atom array"
-        )
+        assert (
+            len(annotation_data) == atom_array.array_length()
+        ), f"Annotation '{annot}' should have same length as atom array"
         assert isinstance(annotation_data, np.ndarray), f"Annotation '{annot}' should be a numpy array"
 
 
@@ -134,15 +134,15 @@ def test_ensure_annotations_standard_annotation(atom_array, annotation_cls):
     """Test that ensure_annotations generates StandardAnnotation defaults by registry and full name."""
     annotation_name = annotation_cls.full_name
     # Ensure the annotation is absent to start
-    assert annotation_name not in atom_array.get_annotation_categories(), (
-        f"Annotation '{annotation_name}' should not be present before test"
-    )
+    assert (
+        annotation_name not in atom_array.get_annotation_categories()
+    ), f"Annotation '{annotation_name}' should not be present before test"
 
     ensure_annotations(atom_array, annotation_name)
 
-    assert annotation_name in atom_array.get_annotation_categories(), (
-        f"Annotation '{annotation_name}' should be present after ensure_annotations"
-    )
+    assert (
+        annotation_name in atom_array.get_annotation_categories()
+    ), f"Annotation '{annotation_name}' should be present after ensure_annotations"
     annotation_data = atom_array.get_annotation(annotation_name)
     assert len(annotation_data) == atom_array.array_length()
     assert isinstance(annotation_data, np.ndarray)
