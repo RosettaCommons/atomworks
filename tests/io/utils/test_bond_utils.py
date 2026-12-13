@@ -5,13 +5,15 @@ import numpy as np
 import pytest
 from biotite.structure import AtomArray, BondList, BondType
 from biotite.structure.io.pdb import PDBFile
-from biotite.structure.io.pdbx import CIFFile, set_structure
+from biotite.structure.io.pdbx import BinaryCIFCategory, BinaryCIFColumn, CIFFile, MaskValue, set_structure
 
+from atomworks.io import atom_array_from_file
 from atomworks.io.config import ParseConfig
 from atomworks.io.parser import parse
 from atomworks.io.template import get_empty_ccd_template, infer_bonds_from_residue_names
 from atomworks.io.utils.atom_array import get_bond_degree_per_atom
 from atomworks.io.utils.bonds import (
+    add_bonds_from_struct_conn,
     correct_formal_charges_for_specified_atoms,
     hash_atom_array,
 )
@@ -34,6 +36,53 @@ def _atom_index(atoms, chain_id, res_id, res_name, atom_name):
         & (atoms.res_name == res_name)
         & (atoms.atom_name == atom_name)
     ).item()
+
+
+def test_struct_conn_binary_cif_disulfides():
+    """6LYZ encodes the residue IDs of its four disulfides as integers."""
+    path = TEST_DATA_IO / "6lyz.bcif"
+    expected = {(6, 127), (30, 115), (64, 80), (76, 94)}
+
+    def sulfur_pairs(atoms):
+        return {
+            tuple(sorted((atoms.res_id[i], atoms.res_id[j])))
+            for i, j, _ in atoms.bonds.as_array()
+            if atoms.atom_name[i] == atoms.atom_name[j] == "SG"
+        }
+
+    config = ParseConfig(build_assembly=None)
+    assert sulfur_pairs(parse(path, config=config)["asym_unit"][0]) == set()
+    assert sulfur_pairs(atom_array_from_file(path)) == expected
+    config = config.replace(add_bond_types_from_struct_conn=("disulf",))
+    assert sulfur_pairs(parse(path, config=config)["asym_unit"][0]) == expected
+
+
+def test_struct_conn_binary_cif_masked_labels():
+    """Only an inapplicable label uses the author ID. A masked payload must never match."""
+    atoms = AtomArray(3)
+    atoms.chain_id = ["A", "B", "B"]
+    atoms.res_id = [1, 42, 43]
+    atoms.res_name = ["ASN", "NAG", "NAG"]
+    atoms.atom_name = ["ND2", "C1", "C1"]
+    atoms.bonds = BondList(3)
+    masks = [MaskValue.INAPPLICABLE, MaskValue.MISSING]
+    links = BinaryCIFCategory(
+        {
+            "conn_type_id": ["covale"] * 2,
+            "pdbx_value_order": ["sing"] * 2,
+            "ptnr1_label_asym_id": ["A"] * 2,
+            "ptnr1_label_comp_id": ["ASN"] * 2,
+            "ptnr1_label_seq_id": [1, 1],
+            "ptnr1_label_atom_id": ["ND2"] * 2,
+            "ptnr2_label_asym_id": ["B"] * 2,
+            "ptnr2_label_comp_id": ["NAG"] * 2,
+            "ptnr2_label_seq_id": BinaryCIFColumn([43, 43], mask=masks),
+            "ptnr2_auth_seq_id": [42, 43],
+            "ptnr2_label_atom_id": ["C1"] * 2,
+        }
+    )
+    result = add_bonds_from_struct_conn(atoms, links)
+    np.testing.assert_array_equal(result.bonds.as_array(), [[0, 1, BondType.SINGLE]])
 
 
 def test_struct_conn_uses_canonical_labels_not_author_insertions():
