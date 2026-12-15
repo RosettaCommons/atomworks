@@ -392,6 +392,9 @@ def _prepare_atom_array_or_stack(
 
     if "transformation_id" in atoms.get_annotation_categories():
         atoms.transformation_id = np.array(atoms.transformation_id, dtype=str)
+        if config.add_missing_atoms:
+            # Atom completion needs to distinguish copies of the same chain.
+            atoms = ta.add_chain_iid_annotation(atoms, overwrite=False)
 
     atoms = remove_components(atoms, remove_waters=config.remove_waters)
 
