@@ -14,6 +14,7 @@ from atomworks.io.parser import ParseConfig, parse
 from atomworks.io.utils.altloc import (
     _build_constraints,
     _identify_altloc_groups,
+    _parse_struct_conn_bonds,
     select_altlocs_clash_aware,
 )
 from atomworks.io.utils.io_utils import read_any
@@ -85,6 +86,32 @@ def assert_no_inter_residue_altloc_clashes(
             for i, j in pairs_orig[:5]
         )
     )
+
+
+@pytest.mark.parametrize(
+    ("category", "label", "expected"),
+    [
+        (pdbx.CIFCategory, ["."], "42"),
+        (pdbx.BinaryCIFCategory, pdbx.BinaryCIFColumn([99], mask=[pdbx.MaskValue.INAPPLICABLE]), "42"),
+        (pdbx.BinaryCIFCategory, pdbx.BinaryCIFColumn([99], mask=[pdbx.MaskValue.MISSING]), "?"),
+        (pdbx.BinaryCIFCategory, [7], "7"),
+    ],
+)
+def test_altloc_struct_conn_residue_ids(category, label, expected):
+    """Only an inapplicable label uses the full author ID, even when the numeric payload is masked."""
+    links = category(
+        {
+            "ptnr1_label_asym_id": ["A"],
+            "ptnr1_label_seq_id": [1],
+            "ptnr1_label_atom_id": ["X"],
+            "ptnr2_label_asym_id": ["B"],
+            "ptnr2_label_seq_id": label,
+            "ptnr2_auth_seq_id": [42],
+            "ptnr2_label_atom_id": ["Y"],
+        }
+    )
+    a, b = ("A", "1", "X"), ("B", expected, "Y")
+    assert _parse_struct_conn_bonds({"struct_conn": links}) == {(a, b), (b, a)}
 
 
 @pytest.mark.parametrize("pdb_id", _ALTLOC_EDGE_CASE_IDS)

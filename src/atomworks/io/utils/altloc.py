@@ -252,21 +252,21 @@ def _parse_struct_conn_bonds(cif_block: Any) -> set[tuple[AtomKey, AtomKey]]:
         return bonds
 
     sc = cif_block["struct_conn"]
+
+    def sequence_ids(partner: int) -> np.ndarray:
+        # Decode BinaryCIF masks as "." (use the author ID) or "?" (unknown).
+        labels = sc[f"ptnr{partner}_label_seq_id"].as_array(str)
+        auth = sc.get(f"ptnr{partner}_auth_seq_id")
+        if auth is None:
+            return labels
+        return np.where(labels == ".", auth.as_array(str), labels)
+
     chains_1 = sc["ptnr1_label_asym_id"].as_array()
-    seq_ids_1 = sc["ptnr1_label_seq_id"].as_array()
+    seq_ids_1 = sequence_ids(1)
     atoms_1 = sc["ptnr1_label_atom_id"].as_array()
     chains_2 = sc["ptnr2_label_asym_id"].as_array()
-    seq_ids_2 = sc["ptnr2_label_seq_id"].as_array()
+    seq_ids_2 = sequence_ids(2)
     atoms_2 = sc["ptnr2_label_atom_id"].as_array()
-
-    # Non-polymer residues have label_seq_id="."; fall back to auth_seq_id
-    # so keys match arr.res_id (which uses auth_seq_id for non-polymers).
-    for partner, seq_ids in [("1", seq_ids_1), ("2", seq_ids_2)]:
-        try:
-            auth = sc[f"ptnr{partner}_auth_seq_id"].as_array()
-            seq_ids[:] = np.where(seq_ids == ".", auth, seq_ids)
-        except KeyError:
-            pass
 
     for c1, s1, a1, c2, s2, a2 in zip(chains_1, seq_ids_1, atoms_1, chains_2, seq_ids_2, atoms_2, strict=False):
         key1 = (str(c1), str(s1), str(a1))
