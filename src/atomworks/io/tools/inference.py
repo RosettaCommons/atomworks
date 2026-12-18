@@ -33,7 +33,7 @@ from atomworks.io.tools.fasta import (
     one_letter_to_ccd_code,
     split_generalized_fasta_sequence,
 )
-from atomworks.io.tools.rdkit import atom_array_from_rdkit, inchi_to_rdkit
+from atomworks.io.tools.rdkit import atom_array_from_rdkit, inchi_to_rdkit, sdf_to_rdkit, smiles_to_rdkit
 from atomworks.io.utils.annotator import ensure_annotations
 from atomworks.io.utils.bonds import (
     get_coarse_graph_as_nodes_and_edges,
@@ -476,29 +476,24 @@ def smiles_to_annotated_atom_array(
     *,
     chain_type: ChainType | str = "non-polymer",
     is_polymer: bool = False,
-    backend: Literal["openbabel", "rdkit"] = "rdkit",
+    backend: Literal["rdkit"] = "rdkit",
     res_name: str = UNKNOWN_LIGAND,
 ) -> AtomArray:
-    if backend == "rdkit":
-        from atomworks.io.tools.rdkit import atom_array_from_rdkit, smiles_to_rdkit
-
-        mol = smiles_to_rdkit(smiles)
-        try:
-            # ... generate a conformer to keep the stereochemistry encoded in the SMILES
-            #   NOTE: This may stall for 40ish seconds for some difficult molecules like HEM
-            #   TODO: Migrate the timeout utils to atomworks.io so we can timeout here.
-            mol = Chem.AddHs(mol)
-            params = AllChem.ETKDGv3()
-            params.maxAttempts = 1
-            AllChem.EmbedMultipleConfs(mol, numConfs=1, params=params)
-        except Exception:
-            pass
-
-        array = atom_array_from_rdkit(mol)
-    elif backend == "openbabel":
-        raise NotImplementedError("Openbabel backend not yet implemented.")
-    else:
+    if backend != "rdkit":
         raise ValueError(f"Unknown backend: {backend=}")
+
+    mol = smiles_to_rdkit(smiles)
+    try:
+        # Generate a conformer to preserve the SMILES stereochemistry.
+        # TODO: Move timeout utilities to atomworks.io; embedding HEM can take ~40 seconds.
+        mol = Chem.AddHs(mol)
+        params = AllChem.ETKDGv3()
+        params.maxAttempts = 1
+        AllChem.EmbedMultipleConfs(mol, numConfs=1, params=params)
+    except Exception:
+        pass
+
+    array = atom_array_from_rdkit(mol)
 
     # Update annotations
     array.set_annotation("occupancy", np.ones(array.array_length()))
@@ -567,18 +562,14 @@ def sdf_to_annotated_atom_array(
     chain_type: ChainType | str = "non-polymer",
     is_polymer: bool = False,
     res_name: str = UNKNOWN_LIGAND,
-    backend: Literal["openbabel", "rdkit"] = "rdkit",
+    backend: Literal["rdkit"] = "rdkit",
     remove_hydrogens: bool = True,
 ) -> AtomArray:
-    if backend == "rdkit":
-        from atomworks.io.tools.rdkit import atom_array_from_rdkit, sdf_to_rdkit
-
-        mol = sdf_to_rdkit(path, remove_hydrogens=remove_hydrogens)
-        array = atom_array_from_rdkit(mol)
-    elif backend == "openbabel":
-        raise NotImplementedError("Openbabel backend not yet implemented.")
-    else:
+    if backend != "rdkit":
         raise ValueError(f"Unknown backend: {backend=}")
+
+    mol = sdf_to_rdkit(path, remove_hydrogens=remove_hydrogens)
+    array = atom_array_from_rdkit(mol)
 
     # Update annotations
     array.set_annotation("occupancy", np.ones(array.array_length()))

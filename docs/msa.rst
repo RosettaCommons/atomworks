@@ -3,11 +3,17 @@ Multiple Sequence Alignment in AtomWorks
 
 AtomWorks provides several command-line tools for Multiple Sequence Alignment (MSA) operations.
 
-Install AtomWorks with the ML extra. Filtering requires hhfilter from HH-suite
-on PATH. Local generation requires the selected MMseqs2 or HHblits backend and
+Install ``atomworks[ml,cli]`` for these commands. Filtering requires a separately
+installed hhfilter from HH-suite, configured through ``HHFILTER_PATH``.
+Local generation requires the selected MMseqs2 or HHblits backend and
 configured sequence databases, plus hhfilter for filtering the results. The
 ColabFold Python API supports remote generation; see :doc:`ml/msa_server`.
 Finding and organizing existing files do not run a sequence search.
+
+HH-suite is GPL-3.0 licensed, including hhfilter. Environments that exclude GPL
+software must avoid these local generation/filtering workflows, including the
+MMseqs2 workflow's hhfilter step. Use precomputed MSAs or a suitable remote
+workflow instead; see :doc:`dependencies` for the license scope.
 
 Find
 ----

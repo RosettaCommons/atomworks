@@ -25,6 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install --upgrade "pip>=26.2.2"
       - run: python -m pip install build twine packaging
       - run: python -m unittest discover -s .github/tests -v
       - name: Verify release version
@@ -59,11 +60,13 @@ jobs:
       - name: Install core wheel and exercise it outside the checkout
         run: |
           python -m venv "$RUNNER_TEMP/core"
+          "$RUNNER_TEMP/core/bin/python" -m pip install --upgrade "pip>=26.2.2"
           "$RUNNER_TEMP/core/bin/python" -m pip install dist/*.whl
           cp docs/examples/plot_protonation.py "$RUNNER_TEMP/smoke.py"
           cd "$RUNNER_TEMP"
           core/bin/python -m pip check
           core/bin/python -c "import importlib.util; assert importlib.util.find_spec('torch') is None"
+          core/bin/python -c "import importlib.util; assert importlib.util.find_spec('openbabel') is None"
           core/bin/python smoke.py
           if core/bin/aw --help >cli.log 2>&1; then exit 1; fi
           grep -F "pip install 'atomworks[cli]'" cli.log
@@ -88,8 +91,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: |
           uv pip install --system torch --index-url https://download.pytorch.org/whl/cpu
-          uv pip install --system '.[ml,dev,openbabel,ase]'
+          uv pip install --system '.[dev,ase-db]'
           uv pip check --system
+          python -c "import importlib.util; assert importlib.util.find_spec('openbabel') is None"
           for command in generate filter find organize; do
             aw msa "$command" --help
           done
@@ -125,7 +129,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: |
           uv pip install --system torch --index-url https://download.pytorch.org/whl/cpu
-          uv pip install --system '.[ml,docs,ase,openbabel]' -r docs/docs_requirements.txt
+          uv pip install --system '.[docs,ase]'
       - name: Build documentation and execute the offline example
         working-directory: docs
         run: make html
@@ -182,6 +186,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install --upgrade "pip>=26.2.2"
       - run: python -m pip install packaging
       - uses: actions/download-artifact@v4
         with:

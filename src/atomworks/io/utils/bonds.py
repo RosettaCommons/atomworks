@@ -22,7 +22,6 @@ from atomworks.constants import (
     STRUCT_CONN_BOND_ORDER_TO_INT,
     STRUCT_CONN_BOND_TYPES,
 )
-from atomworks.io.transforms.categories import category_to_dict
 from atomworks.io.utils.atom_array import (
     _bonds_to_dict,
 )
@@ -774,25 +773,39 @@ def filter_bonds_by_distance(
 
 def add_bonds_from_struct_conn(
     atom_array: AtomArray | AtomArrayStack,
-    cif_block: pdbx.CIFBlock,
+    cif_block: pdbx.CIFBlock | pdbx.BinaryCIFBlock | pdbx.CIFCategory | pdbx.BinaryCIFCategory,
     add_bond_types_from_struct_conn: tuple[str, ...] = ("covale",),
     struct_conn_distance_policy: LongBondPolicyType = "filter",
     *,
     allow_missing_templates: bool = False,
 ) -> AtomArray | AtomArrayStack:
-    """Convenience wrapper to add bonds to an AtomArray from a struct_conn CIF category.
+    """Merge selected ``struct_conn`` bonds into the input array in place.
+
+    Args:
+        atom_array: Array or stack with an existing bond list. For a stack,
+            the first frame supplies the atom identities for all frames.
+        cif_block: CIF or BinaryCIF block, or its ``struct_conn`` category.
+        add_bond_types_from_struct_conn: Connection types to include.
+        struct_conn_distance_policy: How to handle implausibly long connections.
+        allow_missing_templates: Allow unknown bond orders when CCD templates are unavailable.
+
+    Returns:
+        The input array or stack with its bond list updated.
 
     See Also:
-      :py:func:`~atomworks.io.utils.bonds.get_struct_conn_bonds` -
-      For arguments and return types.
+        :py:func:`~atomworks.io.utils.bonds.get_struct_conn_bonds` for the matching rules.
     """
-    struct_conn_dict = category_to_dict(cif_block, "struct_conn")
+    if isinstance(cif_block, pdbx.CIFBlock | pdbx.BinaryCIFBlock):
+        links = cif_block.get("struct_conn", {})
+    else:
+        links = cif_block
+    # Decode sequence IDs as strings so BinaryCIF masks retain "." (author fallback) and "?" (unknown).
+    struct_conn_dict = {
+        key: column.as_array(str) if key.endswith(("_label_seq_id", "_auth_seq_id")) else column.as_array()
+        for key, column in links.items()
+    }
 
-    # For AtomArrayStack, bonds are shared across all frames, so we only need to
-    # extract bonds once using the first frame's annotations
     reference_array = atom_array[0] if isinstance(atom_array, AtomArrayStack) else atom_array
-
-    # Get bonds from struct_conn and merge with existing bonds
     new_bonds = get_struct_conn_bonds(
         reference_array,
         struct_conn_dict=struct_conn_dict,

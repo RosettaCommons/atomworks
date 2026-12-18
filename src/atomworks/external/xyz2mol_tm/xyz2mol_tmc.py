@@ -16,7 +16,7 @@ from atomworks.external.xyz2mol_tm.xyz2mol_local import (
     AC2mol,
     chiral_stereo_check,
     read_xyz_file,
-    xyz2AC_obabel,
+    xyz2AC_covalent_radii,
 )
 
 # fmt: off
@@ -273,7 +273,7 @@ def get_basic_mol(xyz_file, overall_charge):
     atoms, _, xyz_coords = read_xyz_file(xyz_file)
 
     # AC, mol = xyz2AC_huckel(atoms, xyz_coords, overall_charge)
-    AC, mol = xyz2AC_obabel(atoms, xyz_coords)
+    AC, mol = xyz2AC_covalent_radii(atoms, xyz_coords)
     tm_indxs = [atoms.index(tm) for tm in TRANSITION_METALS_NUM if tm in atoms]
 
     rwMol = Chem.RWMol(mol)

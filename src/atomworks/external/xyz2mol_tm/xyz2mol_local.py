@@ -742,7 +742,7 @@ def read_xyz_file(filename, look_for_charge=True):
     return atoms, charge, xyz_coordinates
 
 
-def xyz2AC(atoms, xyz, charge, use_huckel=False, use_obabel=False):
+def xyz2AC(atoms, xyz, charge, use_huckel=False, use_covalent_radii=False):
     """Atoms and coordinates to atom connectivity (AC)
 
     args:
@@ -752,7 +752,7 @@ def xyz2AC(atoms, xyz, charge, use_huckel=False, use_obabel=False):
 
     optional:
         use_huckel - Use Huckel method for atom connecitivty
-        use_obabel - Use Opne Babel method for atom connectivity
+        use_covalent_radii - Use covalent radii and distance tolerance for atom connectivity
 
     returns
         ac - atom connectivity matrix
@@ -760,8 +760,8 @@ def xyz2AC(atoms, xyz, charge, use_huckel=False, use_obabel=False):
     """
     if use_huckel:
         return xyz2AC_huckel(atoms, xyz, charge)
-    elif use_obabel:
-        return xyz2AC_obabel(atoms, xyz)
+    elif use_covalent_radii:
+        return xyz2AC_covalent_radii(atoms, xyz)
     else:
         return xyz2AC_vdW(atoms, xyz)
 
@@ -881,14 +881,14 @@ def remove_weakest_bond(mol, atom_idx, AC, dMat, pt):
     return AC
 
 
-def xyz2AC_obabel(atoms, xyz, tolerance=0.45):
-    """Generate adjacent matrix from atoms and coordinates in a way similar to
-    open babels.
+def xyz2AC_covalent_radii(atoms, xyz, tolerance=0.45):
+    """Generate an adjacency matrix using covalent radii and a distance tolerance.
 
     AC is a (num_atoms, num_atoms) matrix with 1 being covalent bond and 0
     is not
 
-    tolerance - 0.45Å is from the open babel paper
+    The 0.45Å tolerance follows doi:10.1186/1758-2946-3-33.
+    This implementation uses RDKit and NumPy only.
 
     args:
         mol - rdkit molobj with 3D conformer
@@ -958,7 +958,7 @@ def xyz2mol(
     allow_charged_fragments=True,
     use_graph=True,
     use_huckel=False,
-    use_obabel=False,
+    use_covalent_radii=False,
     embed_chiral=True,
     use_atom_maps=True,
 ):
@@ -980,7 +980,7 @@ def xyz2mol(
     """
 
     AC, mol = xyz2AC(
-        atoms, coordinates, charge, use_huckel=use_huckel, use_obabel=use_obabel
+        atoms, coordinates, charge, use_huckel=use_huckel, use_covalent_radii=use_covalent_radii
     )
 
     new_mol = AC2mol(
@@ -1034,9 +1034,9 @@ if __name__ == "__main__":
         help="Use Huckel method for atom connectivity",
     )
     parser.add_argument(
-        "--use-obabel",
+        "--use-covalent-radii",
         action="store_true",
-        help="Use Open Babel way of obtaining atom connectivity; recommended for radicals",
+        help="Infer atom connectivity from covalent radii and distances; recommended for radicals",
     )
     parser.add_argument(
         "-o",
@@ -1073,7 +1073,7 @@ if __name__ == "__main__":
 
     use_huckel = args.use_huckel
 
-    use_obabel = args.use_obabel
+    use_covalent_radii = args.use_covalent_radii
 
     if args.charge is not None:
         charge = int(args.charge)
@@ -1092,7 +1092,7 @@ if __name__ == "__main__":
         allow_charged_fragments=charged_fragments,
         embed_chiral=embed_chiral,
         use_huckel=use_huckel,
-        use_obabel=use_obabel,
+        use_covalent_radii=use_covalent_radii,
         use_atom_maps=use_atom_maps,
     )
 
